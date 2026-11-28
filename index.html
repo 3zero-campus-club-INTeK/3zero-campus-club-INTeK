@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#115e30" />
+  <title>3ZERO Campus Club INTeK — Zero Exclusion · Zero Carbon · Zero Poverty</title>
+  <meta
+    name="description"
+    content="Official digital experience of 3ZERO Campus Club INTeK. Discover the global 3ZERO vision (Zero Exclusion, Zero Carbon, Zero Poverty), our 3 poles, real campus activities, and take the interactive 3ZERO Quiz."
+  />
+
+  <!-- Fonts: Geometric & crisp readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/png" href="assets/logo/3zero-global-logo.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="#home" class="brand-lockup" aria-label="3ZERO Campus Club INTeK Home">
+        <img
+          src="assets/logo/3zero-intek-logo.png"
+          alt="3ZERO Campus Club INTeK official logo"
+          class="brand-logo-club"
+        />
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#three-zero" class="nav-link">3ZERO</a>
+        <a href="#club" class="nav-link">Our Club</a>
+        <a href="#poles" class="nav-link">Poles</a>
+        <a href="#activities" class="nav-link">Activities</a>
+        <a href="#quiz" class="nav-link nav-link-quiz">Quiz</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#connect" class="nav-link">Connect</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#quiz" class="btn btn-sm btn-primary mobile-quiz-pill">
+          <span>Quiz</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#three-zero" class="mobile-link">3ZERO Concept</a>
+        <a href="#club" class="mobile-link">Our Club</a>
+        <a href="#poles" class="mobile-link">Club Poles</a>
+        <a href="#activities" class="mobile-link">Activités du club</a>
+        <a href="#gallery" class="mobile-link">Gallery</a>
+        <a href="#stand" class="mobile-link">3ZERO Stand</a>
+        <a href="#connect" class="mobile-link">Connect</a>
+        <a href="#quiz" class="btn btn-primary btn-block mobile-cta-quiz">Take the 3ZERO Quiz</a>
+      </nav>
+      <div class="mobile-nav-socials" id="mobileNavSocials"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badges">
+            <span class="pill-badge pill-live">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              QR Stand Experience · INTeK
+            </span>
+            <a
+              href="https://www.3zero.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pill-badge pill-global"
+              title="Connected to the global 3ZERO movement"
+            >
+              <img
+                src="assets/logo/3zero-global-logo.png"
+                alt="Global 3ZERO emblem"
+                class="pill-global-img"
+              />
+              <span>Part of Global 3ZERO</span>
+            </a>
+          </div>
+
+          <h1 class="hero-title">
+            3ZERO Campus Club <span class="text-gradient">INTeK</span>
+          </h1>
+
+          <p class="hero-pillars" aria-label="Zero Exclusion, Zero Carbon, Zero Poverty">
+            <span>Zero Exclusion</span>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <span>Zero Carbon</span>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <span>Zero Poverty</span>
+          </p>
+
+          <p class="hero-lead">
+            Student-driven action at INTeK for a fairer, greener, and more inclusive campus. Explore what 3ZERO means, test yourself in our 60-second quiz, and see our real impact in action.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#three-zero" class="btn btn-primary btn-lg">
+              <span>Discover 3ZERO</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#quiz" class="btn btn-accent btn-lg">
+              <span>Take the Quiz</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+            </a>
+            <a href="#activities" class="btn btn-ghost btn-lg">Our Activities</a>
+          </div>
+
+          <div class="hero-social-row">
+            <span class="hero-social-label">Follow us:</span>
+            <div class="social-icon-group" id="heroSocials"></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay-1">
+          <div class="hero-card-showcase">
+            <div class="hero-logo-frame">
+              <img
+                src="assets/logo/3zero-intek-logo.png"
+                alt="3ZERO Campus Club INTeK Official Logo"
+                class="hero-main-logo"
+              />
+            </div>
+
+            <div class="hero-photo-strip">
+              <img src="assets/events/ecofest/ecofest-1.png" alt="ECOFEST FSEG Nabeul" loading="eager" />
+              <img src="assets/activities/eco-bins/eco-bins-1.png" alt="INTeK Classroom Waste Bins" loading="eager" />
+              <img src="assets/events/integration-day/integration-1.png" alt="Club Integration Day" loading="eager" />
+            </div>
+
+            <div class="hero-identity-note">
+              <img
+                src="assets/logo/3zero-global-logo.png"
+                alt="3ZERO International Logo"
+                class="hero-global-thumb"
+              />
+              <div>
+                <strong>Local Campus Chapter</strong>
+                <span>Connected to the global <a href="https://www.3zero.org" target="_blank" rel="noopener noreferrer">3zero.org</a> vision</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#stats" class="scroll-indicator" aria-label="Scroll down to explore">
+        <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+        <span class="scroll-text">Scroll to explore</span>
+      </a>
+    </section>
+
+    <!-- SNAPSHOT STATS BAR -->
+    <section class="stats-bar" id="stats" aria-label="Club Overview">
+      <div class="container">
+        <div class="stats-grid" id="statsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE THREE-ZERO EXPERIENCE -->
+    <section class="section section-light" id="three-zero">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">
+            <img src="assets/logo/3zero-global-logo.png" alt="3ZERO Global Logo" class="kicker-logo" />
+            <span>Global 3ZERO Initiative · <a href="https://www.3zero.org" target="_blank" rel="noopener noreferrer">3zero.org</a></span>
+          </div>
+          <h2 class="section-title">What is a 3ZERO World?</h2>
+          <p class="section-subtitle">
+            Facing climate, social, and economic crises together, the global 3ZERO movement unites citizens and youth around three bold objectives. <strong>Tap any pillar below to explore it.</strong>
+          </p>
+        </div>
+
+        <div class="pillars-grid" id="pillarsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT OUR CLUB -->
+    <section class="section section-tinted" id="club">
+      <div class="container">
+        <div class="club-grid">
+          <div class="club-media reveal">
+            <div class="club-image-card">
+              <img
+                src="assets/team/executive-board.png"
+                alt="Executive Board — 3ZERO Campus Club INTeK"
+                class="club-main-img"
+                loading="lazy"
+              />
+              <div class="club-image-caption">
+                <span class="club-tag">Executive Board · INTeK</span>
+                <p>39 active members including the Executive Board</p>
+              </div>
+            </div>
+            <div class="club-mini-gallery">
+              <img src="assets/events/team-building/team-building-1.png" alt="3ZERO Campus Club INTeK Team Building" loading="lazy" />
+              <img src="assets/activities/workshops/ai-agents-poster.png" alt="Introduction to AI Agents Workshop" loading="lazy" />
+              <img src="assets/activities/octobre-rose/octobre-rose-1.png" alt="Octobre Rose Awareness" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="club-content reveal reveal-delay-1">
+            <span class="eyebrow">Who We Are</span>
+            <h2 class="section-title">3ZERO Campus Club INTeK</h2>
+            <p class="club-intro" id="clubIntroText"></p>
+
+            <div class="club-cards-stack">
+              <article class="info-card">
+                <div>
+                  <h3>Our Vision</h3>
+                  <p id="clubVisionText"></p>
+                </div>
+              </article>
+
+              <article class="info-card">
+                <div>
+                  <h3>Our Mission</h3>
+                  <ul class="mission-list" id="clubMissionList"></ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="social-cta-banner">
+              <div>
+                <strong>Follow our journey</strong>
+                <span>See behind-the-scenes campus actions &amp; upcoming events</span>
+              </div>
+              <div class="social-icon-group" id="clubSocials"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THE THREE CLUB POLES -->
+    <section class="section section-light" id="poles">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">How We Organize Action</span>
+          <h2 class="section-title">Our Three Club Poles</h2>
+          <p class="section-subtitle">
+            Every student can find their place in one of our three complementary poles. Tap a pole to see its focus areas.
+          </p>
+        </div>
+
+        <div class="poles-grid" id="polesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. ACTIVITÉS DU CLUB -->
+    <section class="section section-tinted" id="activities">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Real Actions · Official INTeK Record</span>
+          <h2 class="section-title">Activités du club</h2>
+          <p class="section-subtitle">
+            Authentic initiatives led by 3ZERO Campus Club INTeK students, documented on our official <a href="https://intek.rnu.tn/fr/article/716/3zero-campus-club-intek" target="_blank" rel="noopener noreferrer">INTeK club page</a>.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter activities by category" id="activityFilters">
+          <button type="button" class="filter-btn active" data-filter="All" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-btn" data-filter="Campus Durable" role="tab" aria-selected="false">Campus Durable</button>
+          <button type="button" class="filter-btn" data-filter="Projects" role="tab" aria-selected="false">Projects</button>
+          <button type="button" class="filter-btn" data-filter="Events" role="tab" aria-selected="false">Events</button>
+        </div>
+
+        <div class="activities-grid" id="activitiesGrid"></div>
+
+        <div class="activities-connect-bar reveal">
+          <p><strong>Stay connected</strong> — Discover our latest activities and campus campaigns as they happen.</p>
+          <div class="social-icon-group" id="activitiesSocials"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INTERACTIVE QUIZ -->
+    <section class="section section-dark" id="quiz">
+      <div class="container">
+        <div class="section-header section-header-light reveal">
+          <span class="eyebrow eyebrow-light">Interactive Challenge · 60 Seconds</span>
+          <h2 class="section-title">How Much Do You Know About 3ZERO?</h2>
+          <p class="section-subtitle">
+            No account needed! Answer 7 quick questions to unlock your 3ZERO Changemaker profile.
+          </p>
+        </div>
+
+        <div class="quiz-shell reveal" id="quizShell">
+          <!-- Quiz Content Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MEET US AT THE 3ZERO STAND -->
+    <section class="section section-light" id="stand">
+      <div class="container">
+        <div class="stand-card reveal">
+          <div class="stand-content">
+            <span class="pill-badge pill-live" id="standBadge"></span>
+            <h2 class="stand-title" id="standTitle"></h2>
+            <p class="stand-subtitle" id="standSubtitle"></p>
+            <ul class="stand-highlights" id="standHighlights"></ul>
+            <div class="stand-actions">
+              <button type="button" class="btn btn-primary btn-lg" id="standCtaBtn">
+                <span id="standCtaLabel">Come meet us at our stand</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+              <a href="#quiz" class="btn btn-outline btn-lg">Play the Stand Quiz</a>
+            </div>
+          </div>
+
+          <div class="stand-visual">
+            <div class="stand-visual-stack">
+              <img src="assets/events/team-building/team-building-1.png" alt="3ZERO Campus Club INTeK stand setup" class="stand-img-main" loading="lazy" />
+              <div class="stand-floating-badge">
+                <img src="assets/logo/3zero-intek-logo.png" alt="3ZERO INTeK" />
+                <div>
+                  <strong>Scan · Learn · Act</strong>
+                  <span>3ZERO Campus Club INTeK</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. GALLERY -->
+    <section class="section section-tinted" id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Authentic Moments</span>
+          <h2 class="section-title">Club Gallery</h2>
+          <p class="section-subtitle">
+            Real photos from our campus initiatives, workshops, and events. Tap any photo to view full screen.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter gallery by category" id="galleryFilters">
+          <button type="button" class="filter-btn active" data-gallery-filter="All" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-btn" data-gallery-filter="Club & Team" role="tab" aria-selected="false">Club &amp; Team</button>
+          <button type="button" class="filter-btn" data-gallery-filter="Events" role="tab" aria-selected="false">Events</button>
+          <button type="button" class="filter-btn" data-gallery-filter="Campus Durable" role="tab" aria-selected="false">Campus Durable</button>
+          <button type="button" class="filter-btn" data-gallery-filter="Workshops" role="tab" aria-selected="false">Workshops</button>
+          <button type="button" class="filter-btn" data-gallery-filter="Awareness" role="tab" aria-selected="false">Awareness</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER & CONNECT -->
+  <footer class="site-footer" id="connect">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logos">
+            <img src="assets/logo/3zero-intek-logo.png" alt="3ZERO Campus Club INTeK Logo" class="footer-logo-club" />
+            <a href="https://www.3zero.org" target="_blank" rel="noopener noreferrer" aria-label="Visit official global 3ZERO website">
+              <img src="assets/logo/3zero-global-logo.png" alt="Official Global 3ZERO Logo" class="footer-logo-global" />
+            </a>
+          </div>
+          <p class="footer-desc">
+            <strong>3ZERO Campus Club INTeK</strong> is a student-led university club at INTeK advancing the global 3ZERO vision: <em>Zero Exclusion, Zero Carbon, Zero Poverty</em>.
+          </p>
+          <div class="footer-social-wrap">
+            <span class="footer-social-title">Join our community</span>
+            <div class="social-icon-group" id="footerSocials"></div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#three-zero">About 3ZERO</a></li>
+            <li><a href="#club">Our Club</a></li>
+            <li><a href="#poles">Club Poles</a></li>
+            <li><a href="#activities">Activités du club</a></li>
+            <li><a href="#quiz">3ZERO Quiz</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Official Links &amp; Contact</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="https://www.3zero.org" target="_blank" rel="noopener noreferrer">
+                Global 3ZERO Website (3zero.org) ↗
+              </a>
+            </li>
+            <li>
+              <a href="https://intek.rnu.tn/fr/article/716/3zero-campus-club-intek" target="_blank" rel="noopener noreferrer">
+                Official INTeK Club Page ↗
+              </a>
+            </li>
+            <li>
+              <a href="mailto:3Zero.campus.club.intek@intek.u-jendouba.tn">
+                3Zero.campus.club.intek@intek.u-jendouba.tn
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 3ZERO Campus Club INTeK. Student initiative affiliated with the global 3ZERO vision.</p>
+        <p>Built for QR-first mobile discovery.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Activity Detail Modal -->
+  <div class="modal-backdrop" id="activityModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close details">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Stand Welcome Modal -->
+  <div class="modal-backdrop" id="standModal" hidden role="dialog" aria-modal="true" aria-labelledby="standModalTitle">
+    <div class="modal-dialog modal-dialog-sm">
+      <button type="button" class="modal-close" id="standModalClose" aria-label="Close stand info">✕</button>
+      <div class="modal-body">
+        <span class="pill-badge pill-live">Tournament Stand</span>
+        <h3 id="standModalTitle" style="margin-top: 0.75rem;">Welcome to the 3ZERO Stand!</h3>
+        <p style="margin-top: 0.5rem; color: var(--text-muted);">
+          We're right here at the university football tournament! Come say hello to our INTeK student team, share your ideas for a sustainable campus, and grab a quick photo with us.
+        </p>
+        <div class="stand-modal-steps">
+          <div class="stand-step"><strong>1.</strong> Take the 60-second 3ZERO Quiz on your phone</div>
+          <div class="stand-step"><strong>2.</strong> Show your Changemaker score at our stand</div>
+          <div class="stand-step"><strong>3.</strong> Follow @3zero_campus_club_intek to stay updated</div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem;">
+          <a href="#quiz" class="btn btn-primary" id="standModalQuizBtn">Take the Quiz Now</a>
+          <a href="#connect" class="btn btn-outline" id="standModalFollowBtn">Follow Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">✕</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+    <figure class="lightbox-figure">
+      <img src="" alt="" id="lightboxImg" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">›</button>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
