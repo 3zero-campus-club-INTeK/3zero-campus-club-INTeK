@@ -75,7 +75,7 @@ window.THREE_ZERO_DATA = {
   // Verified structural counts
   statistics: [
     {
-      value: 39,
+      value: 23,
       suffix: "",
       label: "Club Members",
       description: "Active members including the Executive Board"
