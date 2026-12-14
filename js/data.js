@@ -31,16 +31,95 @@ window.THREE_ZERO_DATA = {
       "Turn collective student ideas into concrete local projects aligned with Zero Exclusion, Zero Carbon, and Zero Poverty."
     ],
     stand: {
-      title: "Meet us at the 3ZERO Stand",
-      badge: "Live at the University Football Tournament",
+      title: "Meet Us on Campus & Events",
+      badge: "Active Year-Round at INTeK & Beyond",
       subtitle:
-        "You scanned our QR code—welcome! Stop by the 3ZERO Campus Club INTeK stand right here at the tournament to chat with our team, test your knowledge live, and see how students turn sustainability into action.",
+        "Whether you found us through our stand, a campus workshop, or social media—welcome! Connect with our team, test your 3ZERO knowledge, and see how INTeK students turn sustainability into real action.",
       highlights: [
         "Meet the student team behind 3ZERO Campus Club INTeK",
         "Take the 60-second 3ZERO Quiz & discover your Changemaker level",
         "Learn how to join one of our 3 active club poles"
       ],
-      ctaText: "Come meet us at our stand"
+      ctaText: "Connect with our team"
+    }
+  },
+
+  // Verified Collaborations & Ecosystem (from official posts & photos)
+  collaborations: [
+    "INTeK · Université de Jendouba",
+    "3ZERO Global Initiative",
+    "IT House",
+    "ONFP Le Kef · SILA (EU / Enabel / AECID)",
+    "BioMed Club INTeK",
+    "ECOFEST · FSEG Nabeul",
+    "Convergences Tunisie · INSAT"
+  ],
+
+  // EN / FR UI Translation Map
+  i18n: {
+    en: {
+      "nav.home": "Home",
+      "nav.threeZero": "3ZERO",
+      "nav.club": "Our Club",
+      "nav.poles": "Poles",
+      "nav.activities": "Activities",
+      "nav.quiz": "Quiz",
+      "nav.gallery": "Gallery",
+      "nav.connect": "Connect",
+      "hero.badge": "Official Student Chapter · INTeK",
+      "hero.lead": "Student-driven action at INTeK for a fairer, greener, and more inclusive campus. Explore what 3ZERO means, test yourself in our 60-second quiz, and see our real impact in action.",
+      "hero.ctaDiscover": "Discover 3ZERO",
+      "hero.ctaQuiz": "Take the Quiz",
+      "hero.ctaActivities": "Our Activities",
+      "threeZero.title": "What is a 3ZERO World?",
+      "threeZero.subtitle": "Facing climate, social, and economic crises together, the global 3ZERO movement unites citizens and youth around three bold objectives. Tap any pillar below to explore it.",
+      "club.eyebrow": "Who We Are",
+      "club.visionTitle": "Our Vision",
+      "club.missionTitle": "Our Mission",
+      "club.followTitle": "Follow our journey",
+      "club.followSub": "See behind-the-scenes campus actions & upcoming events",
+      "club.partnersLabel": "Verified Collaborations & Ecosystem:",
+      "poles.eyebrow": "How We Organize Action",
+      "poles.title": "Our Three Club Poles",
+      "poles.subtitle": "Every student can find their place in one of our three complementary poles. Tap a pole to see its focus areas.",
+      "quiz.eyebrow": "Interactive Challenge · 60 Seconds",
+      "quiz.title": "How Much Do You Know About 3ZERO?",
+      "quiz.subtitle": "No account needed! Answer 7 quick questions to unlock your 3ZERO Changemaker profile.",
+      "gallery.eyebrow": "Authentic Moments",
+      "gallery.title": "Club Gallery",
+      "gallery.subtitle": "Real photos from our campus initiatives, workshops, and events. Tap any photo to view full screen."
+    },
+    fr: {
+      "nav.home": "Accueil",
+      "nav.threeZero": "3ZERO",
+      "nav.club": "Le Club",
+      "nav.poles": "Pôles",
+      "nav.activities": "Activités",
+      "nav.quiz": "Quiz",
+      "nav.gallery": "Galerie",
+      "nav.connect": "Contact",
+      "hero.badge": "Chapitre Étudiant Officiel · INTeK",
+      "hero.lead": "L'engagement étudiant à l'INTeK pour un campus plus juste, plus vert et plus inclusif. Découvrez la vision 3ZERO, testez vos connaissances en 60 secondes et explorez nos actions.",
+      "hero.ctaDiscover": "Découvrir 3ZERO",
+      "hero.ctaQuiz": "Faire le Quiz",
+      "hero.ctaActivities": "Nos Activités",
+      "threeZero.title": "Qu'est-ce qu'un Monde 3ZERO ?",
+      "threeZero.subtitle": "Face aux crises climatiques, sociales et économiques, le mouvement mondial 3ZERO unit la jeunesse autour de trois objectifs. Touchez un pilier pour l'explorer.",
+      "club.eyebrow": "Qui Sommes-Nous",
+      "club.visionTitle": "Notre Vision",
+      "club.missionTitle": "Notre Mission",
+      "club.followTitle": "Suivez notre parcours",
+      "club.followSub": "Découvrez nos actions sur le campus et nos prochains événements",
+      "club.partnersLabel": "Collaborations & Écosystème Vérifiés :",
+      "poles.eyebrow": "Notre Organisation",
+      "poles.title": "Nos Trois Pôles du Club",
+      "poles.subtitle": "Chaque étudiant trouve sa place dans l'un de nos trois pôles complémentaires.",
+      "quiz.eyebrow": "Défi Interactif · 60 Secondes",
+      "quiz.title": "Que Savez-Vous sur 3ZERO ?",
+      "quiz.subtitle": "Sans inscription ! Répondez à 7 questions rapides pour découvrir votre profil Changemaker.",
+      "gallery.eyebrow": "Moments Authentiques",
+      "gallery.title": "Galerie du Club",
+      "gallery.subtitle": "Photos réelles de nos initiatives, ateliers et événements. Touchez une photo pour l'agrandir."
     }
   },
 

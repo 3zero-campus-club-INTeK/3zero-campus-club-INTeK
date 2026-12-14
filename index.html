@@ -7,8 +7,21 @@
   <title>3ZERO Campus Club INTeK — Zero Exclusion · Zero Carbon · Zero Poverty</title>
   <meta
     name="description"
-    content="Official digital experience of 3ZERO Campus Club INTeK. Discover the global 3ZERO vision (Zero Exclusion, Zero Carbon, Zero Poverty), our 3 poles, real campus activities, and take the interactive 3ZERO Quiz."
+    content="Official website of 3ZERO Campus Club INTeK. Discover the global 3ZERO vision (Zero Exclusion, Zero Carbon, Zero Poverty), our 3 poles, real campus activities, and take the interactive 3ZERO Quiz."
   />
+
+  <!-- Open Graph / Social Link Previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="3ZERO Campus Club INTeK — Zero Exclusion · Zero Carbon · Zero Poverty" />
+  <meta
+    property="og:description"
+    content="Official website of 3ZERO Campus Club INTeK. Explore our vision, 3 poles, campus initiatives, photo gallery, and interactive 3ZERO Quiz."
+  />
+  <meta property="og:image" content="assets/logo/3zero-intek-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="3ZERO Campus Club INTeK" />
+  <meta name="twitter:description" content="Zero Exclusion · Zero Carbon · Zero Poverty — Official Student Chapter at INTeK." />
+  <meta name="twitter:image" content="assets/logo/3zero-intek-logo.png" />
 
   <!-- Fonts: Geometric & crisp readability -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,7 +32,7 @@
   />
 
   <link rel="icon" type="image/png" href="assets/logo/3zero-global-logo.png" />
-  <link rel="stylesheet" href="css/styles.css?v=20261214c" />
+  <link rel="stylesheet" href="css/styles.css?v=20261214d" />
 </head>
 <body>
   <!-- Scroll Progress Indicator -->
@@ -37,18 +50,28 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Primary Navigation">
-        <a href="#home" class="nav-link">Home</a>
-        <a href="#three-zero" class="nav-link">3ZERO</a>
-        <a href="#club" class="nav-link">Our Club</a>
-        <a href="#poles" class="nav-link">Poles</a>
-        <a href="#activities" class="nav-link">Activities</a>
-        <a href="#quiz" class="nav-link nav-link-quiz">Quiz</a>
-        <a href="#gallery" class="nav-link">Gallery</a>
-        <a href="#connect" class="nav-link">Connect</a>
+        <a href="#home" class="nav-link" data-i18n="nav.home">Home</a>
+        <a href="#three-zero" class="nav-link" data-i18n="nav.threeZero">3ZERO</a>
+        <a href="#club" class="nav-link" data-i18n="nav.club">Our Club</a>
+        <a href="#poles" class="nav-link" data-i18n="nav.poles">Poles</a>
+        <a href="#activities" class="nav-link" data-i18n="nav.activities">Activities</a>
+        <a href="#quiz" class="nav-link nav-link-quiz" data-i18n="nav.quiz">Quiz</a>
+        <a href="#gallery" class="nav-link" data-i18n="nav.gallery">Gallery</a>
+        <a href="#connect" class="nav-link" data-i18n="nav.connect">Connect</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="#quiz" class="btn btn-sm btn-primary mobile-quiz-pill">
+        <button
+          type="button"
+          class="lang-toggle"
+          id="langToggle"
+          aria-label="Switch language between English and French"
+        >
+          <span class="lang-opt active" data-lang="en">EN</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-opt" data-lang="fr">FR</span>
+        </button>
+        <a href="#quiz" class="btn btn-sm btn-primary mobile-quiz-pill" data-i18n="nav.quiz">
           <span>Quiz</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
@@ -96,7 +119,7 @@
           <div class="hero-badges">
             <span class="pill-badge pill-live">
               <span class="pulse-dot" aria-hidden="true"></span>
-              QR Stand Experience · INTeK
+              <span data-i18n="hero.badge">Official Student Chapter · INTeK</span>
             </span>
             <a
               href="https://www.3zero.org"
@@ -126,20 +149,20 @@
             <span>Zero Poverty</span>
           </p>
 
-          <p class="hero-lead">
+          <p class="hero-lead" data-i18n="hero.lead">
             Student-driven action at INTeK for a fairer, greener, and more inclusive campus. Explore what 3ZERO means, test yourself in our 60-second quiz, and see our real impact in action.
           </p>
 
           <div class="hero-ctas">
             <a href="#three-zero" class="btn btn-primary btn-lg">
-              <span>Discover 3ZERO</span>
+              <span data-i18n="hero.ctaDiscover">Discover 3ZERO</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
             <a href="#quiz" class="btn btn-accent btn-lg">
-              <span>Take the Quiz</span>
+              <span data-i18n="hero.ctaQuiz">Take the Quiz</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
             </a>
-            <a href="#activities" class="btn btn-ghost btn-lg">Our Activities</a>
+            <a href="#activities" class="btn btn-ghost btn-lg" data-i18n="hero.ctaActivities">Our Activities</a>
           </div>
 
           <div class="hero-social-row">
@@ -200,8 +223,8 @@
             <img src="assets/logo/3zero-global-logo.png" alt="3ZERO Global Logo" class="kicker-logo" />
             <span>Global 3ZERO Initiative · <a href="https://www.3zero.org" target="_blank" rel="noopener noreferrer">3zero.org</a></span>
           </div>
-          <h2 class="section-title">What is a 3ZERO World?</h2>
-          <p class="section-subtitle">
+          <h2 class="section-title" data-i18n="threeZero.title">What is a 3ZERO World?</h2>
+          <p class="section-subtitle" data-i18n="threeZero.subtitle">
             Facing climate, social, and economic crises together, the global 3ZERO movement unites citizens and youth around three bold objectives. <strong>Tap any pillar below to explore it.</strong>
           </p>
         </div>
@@ -235,21 +258,21 @@
           </div>
 
           <div class="club-content reveal reveal-delay-1">
-            <span class="eyebrow">Who We Are</span>
+            <span class="eyebrow" data-i18n="club.eyebrow">Who We Are</span>
             <h2 class="section-title">3ZERO Campus Club INTeK</h2>
             <p class="club-intro" id="clubIntroText"></p>
 
             <div class="club-cards-stack">
               <article class="info-card">
                 <div>
-                  <h3>Our Vision</h3>
+                  <h3 data-i18n="club.visionTitle">Our Vision</h3>
                   <p id="clubVisionText"></p>
                 </div>
               </article>
 
               <article class="info-card">
                 <div>
-                  <h3>Our Mission</h3>
+                  <h3 data-i18n="club.missionTitle">Our Mission</h3>
                   <ul class="mission-list" id="clubMissionList"></ul>
                 </div>
               </article>
@@ -257,10 +280,15 @@
 
             <div class="social-cta-banner">
               <div>
-                <strong>Follow our journey</strong>
-                <span>See behind-the-scenes campus actions &amp; upcoming events</span>
+                <strong data-i18n="club.followTitle">Follow our journey</strong>
+                <span data-i18n="club.followSub">See behind-the-scenes campus actions &amp; upcoming events</span>
               </div>
               <div class="social-icon-group" id="clubSocials"></div>
+            </div>
+
+            <div class="partners-strip" aria-label="Verified Collaborations">
+              <span class="partners-label" data-i18n="club.partnersLabel">Verified Collaborations &amp; Ecosystem:</span>
+              <div class="partners-list" id="partnersList"></div>
             </div>
           </div>
         </div>
@@ -271,9 +299,9 @@
     <section class="section section-light" id="poles">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">How We Organize Action</span>
-          <h2 class="section-title">Our Three Club Poles</h2>
-          <p class="section-subtitle">
+          <span class="eyebrow" data-i18n="poles.eyebrow">How We Organize Action</span>
+          <h2 class="section-title" data-i18n="poles.title">Our Three Club Poles</h2>
+          <p class="section-subtitle" data-i18n="poles.subtitle">
             Every student can find their place in one of our three complementary poles. Tap a pole to see its focus areas.
           </p>
         </div>
@@ -313,9 +341,9 @@
     <section class="section section-dark" id="quiz">
       <div class="container">
         <div class="section-header section-header-light reveal">
-          <span class="eyebrow eyebrow-light">Interactive Challenge · 60 Seconds</span>
-          <h2 class="section-title">How Much Do You Know About 3ZERO?</h2>
-          <p class="section-subtitle">
+          <span class="eyebrow eyebrow-light" data-i18n="quiz.eyebrow">Interactive Challenge · 60 Seconds</span>
+          <h2 class="section-title" data-i18n="quiz.title">How Much Do You Know About 3ZERO?</h2>
+          <p class="section-subtitle" data-i18n="quiz.subtitle">
             No account needed! Answer 7 quick questions to unlock your 3ZERO Changemaker profile.
           </p>
         </div>
@@ -364,9 +392,9 @@
     <section class="section section-tinted" id="gallery">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">Authentic Moments</span>
-          <h2 class="section-title">Club Gallery</h2>
-          <p class="section-subtitle">
+          <span class="eyebrow" data-i18n="gallery.eyebrow">Authentic Moments</span>
+          <h2 class="section-title" data-i18n="gallery.title">Club Gallery</h2>
+          <p class="section-subtitle" data-i18n="gallery.subtitle">
             Real photos from our campus initiatives, workshops, and events. Tap any photo to view full screen.
           </p>
         </div>
@@ -489,7 +517,12 @@
     <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">›</button>
   </div>
 
-  <script src="js/data.js?v=20261214c"></script>
-  <script src="js/app.js?v=20261214c"></script>
+  <!-- Back to Top Floating Button -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" hidden>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script src="js/data.js?v=20261214d"></script>
+  <script src="js/app.js?v=20261214d"></script>
 </body>
 </html>

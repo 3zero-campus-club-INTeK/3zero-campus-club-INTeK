@@ -55,6 +55,7 @@
     const progress = document.getElementById("scrollProgress");
     const menuToggle = document.getElementById("menuToggle");
     const mobileNav = document.getElementById("mobileNav");
+    const backToTop = document.getElementById("backToTop");
 
     window.addEventListener(
       "scroll",
@@ -68,9 +69,41 @@
         if (header) {
           header.classList.toggle("scrolled", scrollTop > 16);
         }
+        if (backToTop) {
+          backToTop.hidden = scrollTop < 520;
+        }
       },
       { passive: true }
     );
+
+    if (backToTop) {
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    // Scrollspy for desktop nav links
+    const navLinks = Array.from(document.querySelectorAll(".desktop-nav .nav-link"));
+    const sections = navLinks
+      .map((l) => document.querySelector(l.getAttribute("href")))
+      .filter(Boolean);
+
+    if ("IntersectionObserver" in window && sections.length) {
+      const spyObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = `#${entry.target.id}`;
+              navLinks.forEach((link) => {
+                link.classList.toggle("active", link.getAttribute("href") === id);
+              });
+            }
+          });
+        },
+        { rootMargin: "-35% 0px -55% 0px" }
+      );
+      sections.forEach((sec) => spyObs.observe(sec));
+    }
 
     if (menuToggle && mobileNav) {
       menuToggle.addEventListener("click", () => {
@@ -86,6 +119,39 @@
         });
       });
     }
+  }
+
+  function initLanguageToggle() {
+    const toggle = document.getElementById("langToggle");
+    if (!toggle || !DATA.i18n) return;
+    let currentLang = "en";
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const dict = DATA.i18n[lang] || DATA.i18n.en;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+      toggle.querySelectorAll(".lang-opt").forEach((opt) => {
+        opt.classList.toggle("active", opt.getAttribute("data-lang") === lang);
+      });
+    }
+
+    toggle.addEventListener("click", () => {
+      applyLanguage(currentLang === "en" ? "fr" : "en");
+    });
+  }
+
+  function renderCollaborations() {
+    const list = document.getElementById("partnersList");
+    if (!list || !DATA.collaborations) return;
+    list.innerHTML = DATA.collaborations
+      .map((name) => `<span class="partner-pill">${name}</span>`)
+      .join("");
   }
 
   function initRevealAndCounters() {
@@ -257,24 +323,32 @@
   }
 
   /* --------------------------------------------------------------------------
-     4. Activités du club + Filter + Detail Modal
+     4. Activités du club + Filter + Pagination + Detail Modal -> Lightbox
      -------------------------------------------------------------------------- */
-  function renderActivities(filter = "All") {
+  let activeActivityFilter = "All";
+  let activitiesShowAll = false;
+
+  function renderActivities(filter = activeActivityFilter) {
     const grid = document.getElementById("activitiesGrid");
     if (!grid) return;
 
-    const items =
+    activeActivityFilter = filter;
+    const filtered =
       filter === "All"
         ? DATA.activities
         : DATA.activities.filter((a) => a.category === filter);
 
+    const limit = filter === "All" && !activitiesShowAll ? 6 : filtered.length;
+    const items = filtered.slice(0, limit);
+
     grid.innerHTML = items
       .map(
-        (act) => `
+        (act, idx) => `
       <article class="activity-card">
         <div class="activity-media">
           <img src="${act.image}" alt="${act.title}" loading="lazy" />
           <span class="activity-cat-badge">${act.category}</span>
+          ${filter === "All" && idx < 2 ? `<span class="activity-badge-latest">Latest</span>` : ""}
         </div>
         <div class="activity-body">
           <div class="activity-date">${act.date}</div>
@@ -291,6 +365,27 @@
       )
       .join("");
 
+    let moreWrap = document.getElementById("activitiesMoreWrap");
+    if (!moreWrap) {
+      moreWrap = document.createElement("div");
+      moreWrap.id = "activitiesMoreWrap";
+      moreWrap.style.cssText = "text-align:center;margin-top:1.75rem;";
+      grid.parentNode.insertBefore(moreWrap, grid.nextSibling);
+    }
+
+    if (filter === "All" && filtered.length > 6) {
+      moreWrap.innerHTML = `
+        <button type="button" class="btn btn-outline" id="activitiesToggleBtn">
+          ${activitiesShowAll ? "Show fewer activities" : `View all ${filtered.length} activities`}
+        </button>`;
+      document.getElementById("activitiesToggleBtn").addEventListener("click", () => {
+        activitiesShowAll = !activitiesShowAll;
+        renderActivities("All");
+      });
+    } else {
+      moreWrap.innerHTML = "";
+    }
+
     grid.querySelectorAll("[data-activity-id]").forEach((btn) => {
       btn.addEventListener("click", () => openActivityModal(btn.getAttribute("data-activity-id")));
     });
@@ -300,6 +395,13 @@
     const bar = document.getElementById("activityFilters");
     if (!bar) return;
     bar.querySelectorAll(".filter-btn").forEach((btn) => {
+      const cat = btn.getAttribute("data-filter");
+      const count =
+        cat === "All"
+          ? DATA.activities.length
+          : DATA.activities.filter((a) => a.category === cat).length;
+      btn.textContent = `${cat} (${count})`;
+
       btn.addEventListener("click", () => {
         bar.querySelectorAll(".filter-btn").forEach((b) => {
           b.classList.remove("active");
@@ -307,7 +409,8 @@
         });
         btn.classList.add("active");
         btn.setAttribute("aria-selected", "true");
-        renderActivities(btn.getAttribute("data-filter"));
+        activitiesShowAll = false;
+        renderActivities(cat);
       });
     });
   }
@@ -324,12 +427,27 @@
       <p style="font-size:0.88rem;font-weight:700;color:var(--green-primary);margin:0 0 0.85rem;">📍 ${act.location}</p>
       <p style="color:var(--text-muted);margin:0 0 1rem;">${act.fullDescription}</p>
       <div class="modal-gallery-strip">
-        ${act.gallery.map((img) => `<img src="${img}" alt="${act.title}" loading="lazy" />`).join("")}
+        ${act.gallery
+          .map(
+            (img, i) =>
+              `<img src="${img}" alt="${act.title} photo ${i + 1}" data-modal-img-idx="${i}" loading="lazy" />`
+          )
+          .join("")}
       </div>
       <p style="font-size:0.82rem;color:var(--text-muted);margin:0;">
-        Source: <a href="${DATA.club.officialClubPageUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">Official INTeK Club Page ↗</a>
+        Tap any photo to zoom · Source: <a href="${DATA.club.officialClubPageUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">Official INTeK Club Page ↗</a>
       </p>
     `;
+
+    body.querySelectorAll("[data-modal-img-idx]").forEach((imgEl) => {
+      imgEl.addEventListener("click", () => {
+        visibleGalleryItems = act.gallery.map((src, i) => ({
+          src,
+          caption: `${act.title} (${i + 1}/${act.gallery.length})`
+        }));
+        openLightbox(Number(imgEl.getAttribute("data-modal-img-idx")));
+      });
+    });
 
     modal.hidden = false;
     document.body.style.overflow = "hidden";
@@ -452,12 +570,39 @@
         </div>
 
         <div class="result-actions">
+          <button type="button" class="btn btn-accent" id="quizShareBtn">Share My Score</button>
           <button type="button" class="btn btn-primary" id="quizRestartBtn">Restart Quiz</button>
           <a href="#club" class="btn btn-outline">Discover the Club</a>
           <a href="#activities" class="btn btn-ghost">Explore Our Activities</a>
         </div>
       </div>
     `;
+
+    const shareBtn = document.getElementById("quizShareBtn");
+    if (shareBtn) {
+      shareBtn.addEventListener("click", async () => {
+        const shareText = `I scored ${pct}% (${tier.title}) on the 3ZERO Campus Club INTeK Quiz! Zero Exclusion · Zero Carbon · Zero Poverty.`;
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: "3ZERO Campus Club INTeK Quiz",
+              text: shareText,
+              url: window.location.href
+            });
+            return;
+          } catch (_) {
+            // fallback to clipboard
+          }
+        }
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(`${shareText} ${window.location.href}`);
+          shareBtn.textContent = "Score Copied!";
+          setTimeout(() => {
+            shareBtn.textContent = "Share My Score";
+          }, 2200);
+        }
+      });
+    }
 
     document.getElementById("quizRestartBtn").addEventListener("click", () => {
       quizIndex = 0;
@@ -544,7 +689,10 @@
     }
 
     grid.querySelectorAll("[data-gallery-idx]").forEach((btn) => {
-      btn.addEventListener("click", () => openLightbox(Number(btn.getAttribute("data-gallery-idx"))));
+      btn.addEventListener("click", () => {
+        visibleGalleryItems = filtered.slice(0, limit);
+        openLightbox(Number(btn.getAttribute("data-gallery-idx")));
+      });
     });
   }
 
@@ -648,9 +796,11 @@
   document.addEventListener("DOMContentLoaded", () => {
     mountSocials();
     initNavigation();
+    initLanguageToggle();
     renderStats();
     renderPillars();
     renderClubInfo();
+    renderCollaborations();
     renderPoles();
     renderActivities("All");
     initActivityFilters();
