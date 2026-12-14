@@ -224,7 +224,13 @@ window.THREE_ZERO_DATA = {
       gallery: [
         "assets/events/convergences-tunisie/convergences-1.jpg",
         "assets/events/convergences-tunisie/convergences-2.jpg",
-        "assets/events/convergences-tunisie/convergences-3.jpg"
+        "assets/events/convergences-tunisie/convergences-3.jpg",
+        "assets/events/convergences-tunisie/convergences-4.jpg",
+        "assets/events/convergences-tunisie/convergences-5.jpg",
+        "assets/events/convergences-tunisie/convergences-6.jpg",
+        "assets/events/convergences-tunisie/convergences-7.jpg",
+        "assets/events/convergences-tunisie/convergences-8.jpg",
+        "assets/events/convergences-tunisie/convergences-9.jpg"
       ]
     },
     {
@@ -243,7 +249,12 @@ window.THREE_ZERO_DATA = {
         "assets/events/esma3ha/esma3ha-1.jpg",
         "assets/events/esma3ha/esma3ha-2.jpg",
         "assets/events/esma3ha/esma3ha-3.jpg",
-        "assets/events/esma3ha/esma3ha-4.jpg"
+        "assets/events/esma3ha/esma3ha-4.jpg",
+        "assets/events/esma3ha/esma3ha-5.jpg",
+        "assets/events/esma3ha/esma3ha-6.jpg",
+        "assets/events/esma3ha/esma3ha-7.jpg",
+        "assets/events/esma3ha/esma3ha-8.jpg",
+        "assets/events/esma3ha/esma3ha-9.jpg"
       ]
     },
     {
@@ -261,7 +272,15 @@ window.THREE_ZERO_DATA = {
       gallery: [
         "assets/events/16-days-activism/activism-1.jpg",
         "assets/events/16-days-activism/activism-2.jpg",
-        "assets/events/16-days-activism/activism-3.jpg"
+        "assets/events/16-days-activism/activism-3.jpg",
+        "assets/events/16-days-activism/activism-4.jpg",
+        "assets/events/16-days-activism/activism-5.jpg",
+        "assets/events/16-days-activism/activism-6.jpg",
+        "assets/events/16-days-activism/activism-7.jpg",
+        "assets/events/16-days-activism/activism-8.jpg",
+        "assets/events/16-days-activism/activism-9.jpg",
+        "assets/events/16-days-activism/activism-10.jpg",
+        "assets/events/16-days-activism/activism-11.jpg"
       ]
     },
     {
@@ -293,7 +312,9 @@ window.THREE_ZERO_DATA = {
       location: "Cité des Sciences · Tunis",
       image: "assets/events/kickoff-2026-2027/kickoff-1.jpg",
       gallery: [
-        "assets/events/kickoff-2026-2027/kickoff-1.jpg"
+        "assets/events/kickoff-2026-2027/kickoff-1.jpg",
+        "assets/events/kickoff-2026-2027/kickoff-2.jpg",
+        "assets/events/kickoff-2026-2027/kickoff-3.jpg"
       ]
     },
     {
@@ -487,15 +508,36 @@ window.THREE_ZERO_DATA = {
     { src: "assets/events/convergences-tunisie/convergences-1.jpg", caption: "7th Convergences Tunisie Forum at INSAT (Dec 2026)", category: "Events" },
     { src: "assets/events/convergences-tunisie/convergences-2.jpg", caption: "Convergences Tunisie — INTeK engineering students", category: "Events" },
     { src: "assets/events/convergences-tunisie/convergences-3.jpg", caption: "Convergences Tunisie — Sustainability & innovation", category: "Events" },
+    { src: "assets/events/convergences-tunisie/convergences-4.jpg", caption: "Convergences Tunisie 2026 — INTeK delegation at INSAT", category: "Events" },
+    { src: "assets/events/convergences-tunisie/convergences-5.jpg", caption: "Convergences Tunisie 2026 — Panel session", category: "Events" },
+    { src: "assets/events/convergences-tunisie/convergences-6.jpg", caption: "Convergences Tunisie 2026 — 3ZERO trophies on stage", category: "Events" },
+    { src: "assets/events/convergences-tunisie/convergences-7.jpg", caption: "Convergences Tunisie 2026 — Speakers & dialogue", category: "Events" },
+    { src: "assets/events/convergences-tunisie/convergences-8.jpg", caption: "Convergences Tunisie 2026 — Auditorium audience", category: "Events" },
+    { src: "assets/events/convergences-tunisie/convergences-9.jpg", caption: "Convergences Tunisie 2026 — Opening ceremony at INSAT", category: "Events" },
     { src: "assets/events/esma3ha/esma3ha-1.jpg", caption: "« ESMA3HA » Film Screening & Ceremony (Dec 3, 2026)", category: "Events" },
     { src: "assets/events/esma3ha/esma3ha-2.jpg", caption: "« ESMA3HA » — 16 Days of Activism closing", category: "Events" },
     { src: "assets/events/esma3ha/esma3ha-3.jpg", caption: "« ESMA3HA » — Recognition & awards", category: "Events" },
     { src: "assets/events/esma3ha/esma3ha-4.jpg", caption: "« ESMA3HA » — Organizing team & players", category: "Events" },
+    { src: "assets/events/esma3ha/esma3ha-5.jpg", caption: "16 Days of Activism — Awareness stand", category: "Events" },
+    { src: "assets/events/esma3ha/esma3ha-6.jpg", caption: "« ESMA3HA » — Certificates on stage", category: "Events" },
+    { src: "assets/events/esma3ha/esma3ha-7.jpg", caption: "« ESMA3HA » — Certificates of appreciation", category: "Events" },
+    { src: "assets/events/esma3ha/esma3ha-8.jpg", caption: "« ESMA3HA » — Organizing team recognition", category: "Events" },
+    { src: "assets/events/esma3ha/esma3ha-9.jpg", caption: "« ESMA3HA » — Official film poster", category: "Events" },
     { src: "assets/events/16-days-activism/activism-1.jpg", caption: "16 Days of Activism — Mixed Football Tournament", category: "Events" },
     { src: "assets/events/16-days-activism/activism-2.jpg", caption: "Sport is for everyone — ONFP / SILA partnership", category: "Events" },
     { src: "assets/events/16-days-activism/activism-3.jpg", caption: "16 Days of Activism — Inclusion & solidarity", category: "Events" },
+    { src: "assets/events/16-days-activism/activism-4.jpg", caption: "Equal Goals Cup — Organizing volunteers", category: "Events" },
+    { src: "assets/events/16-days-activism/activism-5.jpg", caption: "Equal Goals Cup — Mixed teams in action", category: "Events" },
+    { src: "assets/events/16-days-activism/activism-6.jpg", caption: "Equal Goals Cup — Medal ceremony", category: "Events" },
+    { src: "assets/events/16-days-activism/activism-7.jpg", caption: "Equal Goals Cup — Players united", category: "Events" },
+    { src: "assets/events/16-days-activism/activism-8.jpg", caption: "16 Days of Activism — Interactive quiz cards", category: "Events" },
+    { src: "assets/events/16-days-activism/activism-9.jpg", caption: "Equal Goals Cup — Team briefing on the pitch", category: "Events" },
+    { src: "assets/events/16-days-activism/activism-10.jpg", caption: "Equal Goals Cup — Trophy & medals", category: "Events" },
+    { src: "assets/events/16-days-activism/activism-11.jpg", caption: "Equal Goals Cup — Tournament squad", category: "Events" },
     { src: "assets/activities/it-house-collab/it-house-1.jpg", caption: "3ZERO Campus Club INTeK × IT House Collaboration", category: "Club & Team" },
     { src: "assets/events/kickoff-2026-2027/kickoff-1.jpg", caption: "Kick-Off 2026–2027 at City of Sciences", category: "Events" },
+    { src: "assets/events/kickoff-2026-2027/kickoff-2.jpg", caption: "Kick-Off 2026–2027 — Group photo at City of Sciences", category: "Events" },
+    { src: "assets/events/kickoff-2026-2027/kickoff-3.jpg", caption: "Kick-Off 2026–2027 — Join the Movement session", category: "Events" },
 
     // Executive Board
     { src: "assets/team/executive-board.png", caption: "Executive Board — 3ZERO Campus Club INTeK", category: "Club & Team" },
