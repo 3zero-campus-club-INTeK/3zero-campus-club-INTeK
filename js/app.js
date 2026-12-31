@@ -1119,9 +1119,10 @@
     desc.textContent = folder.description || "";
     modal.hidden = false;
     grid.innerHTML = folder.photos.length
-      ? folder.photos.map((src) => `<button type="button" class="folder-modal__photo" data-src="${src}" aria-label="${folder.captionFor(src)}"><img src="${src}" alt="${folder.captionFor(src)}" loading="eager" decoding="sync" onerror="this.style.display='none'" /></button>`).join("")
+      ? folder.photos.map((src) => `<button type="button" class="folder-modal__photo" data-src="${src}" aria-label="${folder.captionFor(src)}"><img src="${src}" alt="${folder.captionFor(src)}" loading="eager" decoding="sync" /></button>`).join("")
       : `<div class="folder-modal__empty">${t("folderComingSoonText")}</div>`;
     grid.querySelectorAll(".folder-modal__photo img").forEach((img) => {
+      img.addEventListener("error", () => { img.style.display = "none"; }, { once: true });
       if (typeof img.decode === "function") img.decode().catch(() => {});
     });
     grid.querySelectorAll(".folder-modal__photo").forEach((btn) => {

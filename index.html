@@ -5,11 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#115e30" />
   <!-- Security: only Google Fonts are external; all code and images are self-hosted.
-       'unsafe-inline' is required on script-src (single inline onerror fallback in
-       js/app.js) and on style-src (the carousel, quiz, and folder fan all set
-       inline style properties / CSS custom properties in JS). There are no inline
-       <script> blocks. Everything else is locked down. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'" />
+       No inline scripts or inline event handlers are used, so script-src is locked
+       to 'self'. style-src keeps 'unsafe-inline' because the carousel, quiz, and
+       folder fan set inline style properties / CSS custom properties in JS.
+       There are no forms, iframes, fetch/XHR, or workers, so form-action,
+       frame-src, connect-src, and worker-src are all locked down. Images are
+       self-hosted WebP, so img-src drops 'data:'. (frame-ancestors is
+       intentionally absent: browsers ignore it in <meta>.) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; connect-src 'self'; worker-src 'none'" />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=()" />
   <title>3ZERO Campus Club INTeK — Zero Exclusion · Zero Carbon · Zero Poverty</title>
   <meta
     name="description"
@@ -24,7 +29,7 @@
     rel="stylesheet"
   />
 
-  <link rel="icon" type="image/png" href="assets/logo/3zero-global-logo.webp" />
+  <link rel="icon" type="image/webp" href="assets/logo/3zero-global-logo.webp" />
   <link rel="stylesheet" href="css/styles.css?v=16" />
 </head>
 <body>
