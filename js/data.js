@@ -31,95 +31,16 @@ window.THREE_ZERO_DATA = {
       "Turn collective student ideas into concrete local projects aligned with Zero Exclusion, Zero Carbon, and Zero Poverty."
     ],
     stand: {
-      title: "Meet Us on Campus & Events",
-      badge: "Active Year-Round at INTeK & Beyond",
+      title: "Meet us at the 3ZERO Stand",
+      badge: "Live at the University Football Tournament",
       subtitle:
-        "Whether you found us through our stand, a campus workshop, or social media—welcome! Connect with our team, test your 3ZERO knowledge, and see how INTeK students turn sustainability into real action.",
+        "You scanned our QR code—welcome! Stop by the 3ZERO Campus Club INTeK stand right here at the tournament to chat with our team, test your knowledge live, and see how students turn sustainability into action.",
       highlights: [
         "Meet the student team behind 3ZERO Campus Club INTeK",
         "Take the 60-second 3ZERO Quiz & discover your Changemaker level",
         "Learn how to join one of our 3 active club poles"
       ],
-      ctaText: "Connect with our team"
-    }
-  },
-
-  // Verified Collaborations & Ecosystem (from official posts & photos)
-  collaborations: [
-    "INTeK · Université de Jendouba",
-    "3ZERO Global Initiative",
-    "IT House",
-    "ONFP Le Kef · SILA (EU / Enabel / AECID)",
-    "BioMed Club INTeK",
-    "ECOFEST · FSEG Nabeul",
-    "Convergences Tunisie · INSAT"
-  ],
-
-  // EN / FR UI Translation Map
-  i18n: {
-    en: {
-      "nav.home": "Home",
-      "nav.threeZero": "3ZERO",
-      "nav.club": "Our Club",
-      "nav.poles": "Poles",
-      "nav.activities": "Activities",
-      "nav.quiz": "Quiz",
-      "nav.gallery": "Gallery",
-      "nav.connect": "Connect",
-      "hero.badge": "Official Student Chapter · INTeK",
-      "hero.lead": "Student-driven action at INTeK for a fairer, greener, and more inclusive campus. Explore what 3ZERO means, test yourself in our 60-second quiz, and see our real impact in action.",
-      "hero.ctaDiscover": "Discover 3ZERO",
-      "hero.ctaQuiz": "Take the Quiz",
-      "hero.ctaActivities": "Our Activities",
-      "threeZero.title": "What is a 3ZERO World?",
-      "threeZero.subtitle": "Facing climate, social, and economic crises together, the global 3ZERO movement unites citizens and youth around three bold objectives. Tap any pillar below to explore it.",
-      "club.eyebrow": "Who We Are",
-      "club.visionTitle": "Our Vision",
-      "club.missionTitle": "Our Mission",
-      "club.followTitle": "Follow our journey",
-      "club.followSub": "See behind-the-scenes campus actions & upcoming events",
-      "club.partnersLabel": "Verified Collaborations & Ecosystem:",
-      "poles.eyebrow": "How We Organize Action",
-      "poles.title": "Our Three Club Poles",
-      "poles.subtitle": "Every student can find their place in one of our three complementary poles. Tap a pole to see its focus areas.",
-      "quiz.eyebrow": "Interactive Challenge · 60 Seconds",
-      "quiz.title": "How Much Do You Know About 3ZERO?",
-      "quiz.subtitle": "No account needed! Answer 7 quick questions to unlock your 3ZERO Changemaker profile.",
-      "gallery.eyebrow": "Authentic Moments",
-      "gallery.title": "Club Gallery",
-      "gallery.subtitle": "Real photos from our campus initiatives, workshops, and events. Tap any photo to view full screen."
-    },
-    fr: {
-      "nav.home": "Accueil",
-      "nav.threeZero": "3ZERO",
-      "nav.club": "Le Club",
-      "nav.poles": "Pôles",
-      "nav.activities": "Activités",
-      "nav.quiz": "Quiz",
-      "nav.gallery": "Galerie",
-      "nav.connect": "Contact",
-      "hero.badge": "Chapitre Étudiant Officiel · INTeK",
-      "hero.lead": "L'engagement étudiant à l'INTeK pour un campus plus juste, plus vert et plus inclusif. Découvrez la vision 3ZERO, testez vos connaissances en 60 secondes et explorez nos actions.",
-      "hero.ctaDiscover": "Découvrir 3ZERO",
-      "hero.ctaQuiz": "Faire le Quiz",
-      "hero.ctaActivities": "Nos Activités",
-      "threeZero.title": "Qu'est-ce qu'un Monde 3ZERO ?",
-      "threeZero.subtitle": "Face aux crises climatiques, sociales et économiques, le mouvement mondial 3ZERO unit la jeunesse autour de trois objectifs. Touchez un pilier pour l'explorer.",
-      "club.eyebrow": "Qui Sommes-Nous",
-      "club.visionTitle": "Notre Vision",
-      "club.missionTitle": "Notre Mission",
-      "club.followTitle": "Suivez notre parcours",
-      "club.followSub": "Découvrez nos actions sur le campus et nos prochains événements",
-      "club.partnersLabel": "Collaborations & Écosystème Vérifiés :",
-      "poles.eyebrow": "Notre Organisation",
-      "poles.title": "Nos Trois Pôles du Club",
-      "poles.subtitle": "Chaque étudiant trouve sa place dans l'un de nos trois pôles complémentaires.",
-      "quiz.eyebrow": "Défi Interactif · 60 Secondes",
-      "quiz.title": "Que Savez-Vous sur 3ZERO ?",
-      "quiz.subtitle": "Sans inscription ! Répondez à 7 questions rapides pour découvrir votre profil Changemaker.",
-      "gallery.eyebrow": "Moments Authentiques",
-      "gallery.title": "Galerie du Club",
-      "gallery.subtitle": "Photos réelles de nos initiatives, ateliers et événements. Touchez une photo pour l'agrandir."
+      ctaText: "Come meet us at our stand"
     }
   },
 
@@ -154,7 +75,7 @@ window.THREE_ZERO_DATA = {
   // Verified structural counts
   statistics: [
     {
-      value: 23,
+      value: 39,
       suffix: "",
       label: "Club Members",
       description: "Active members including the Executive Board"
@@ -166,7 +87,7 @@ window.THREE_ZERO_DATA = {
       description: "Campus Durable, Projet, Events & YWC"
     },
     {
-      value: 14,
+      value: 9,
       suffix: "",
       label: "Club Initiatives",
       description: "Events, trainings, & awareness actions"
@@ -286,116 +207,8 @@ window.THREE_ZERO_DATA = {
     }
   ],
 
-  // Activities & Events (Official INTeK records, Facebook updates & Owner-provided club asset folders)
+  // Activities & Events (Official INTeK records + Owner-provided club asset folders)
   activities: [
-    {
-      id: "convergences-tunisie-2026",
-      date: "December 5, 2026",
-      title: "7th Edition of Convergences Tunisie Forum",
-      category: "Events",
-      featured: true,
-      shortDescription:
-        "INTeK engineering students took part in the 7th edition of the Convergences Tunisie forum at INSAT, dedicated to sustainable development and innovation.",
-      fullDescription:
-        "On December 5, 2026, INTeK engineering students participated in the 7th edition of the « Convergences Tunisie » forum hosted at INSAT—exploring innovative initiatives, exchanging perspectives on sustainable development challenges, and strengthening engagement with scientific, technological, and societal transitions.",
-      location: "INSAT · Tunis",
-      image: "assets/events/convergences-tunisie/convergences-1.jpg",
-      gallery: [
-        "assets/events/convergences-tunisie/convergences-1.jpg",
-        "assets/events/convergences-tunisie/convergences-2.jpg",
-        "assets/events/convergences-tunisie/convergences-3.jpg",
-        "assets/events/convergences-tunisie/convergences-4.jpg",
-        "assets/events/convergences-tunisie/convergences-5.jpg",
-        "assets/events/convergences-tunisie/convergences-6.jpg",
-        "assets/events/convergences-tunisie/convergences-7.jpg",
-        "assets/events/convergences-tunisie/convergences-8.jpg",
-        "assets/events/convergences-tunisie/convergences-9.jpg"
-      ]
-    },
-    {
-      id: "esma3ha-2026",
-      date: "December 3, 2026",
-      title: "« ESMA3HA » — Film Screening & Recognition Ceremony",
-      category: "Events",
-      featured: true,
-      shortDescription:
-        "Closing the 16 Days of Activism with the screening of our film « ESMA3HA », honoring the organizing team and awarding November 29 tournament players.",
-      fullDescription:
-        "On December 3, 2026, as part of the 16 Days of Activism against violence against women and girls, 3ZERO Campus Club INTeK closed the campaign with the screening of its film « ESMA3HA ». The event featured a recognition ceremony thanking the organizing team and club members, alongside awards for players from the November 29 tournament.",
-      location: "INTeK Campus",
-      image: "assets/events/esma3ha/esma3ha-1.jpg",
-      gallery: [
-        "assets/events/esma3ha/esma3ha-1.jpg",
-        "assets/events/esma3ha/esma3ha-2.jpg",
-        "assets/events/esma3ha/esma3ha-3.jpg",
-        "assets/events/esma3ha/esma3ha-4.jpg",
-        "assets/events/esma3ha/esma3ha-5.jpg",
-        "assets/events/esma3ha/esma3ha-6.jpg",
-        "assets/events/esma3ha/esma3ha-7.jpg",
-        "assets/events/esma3ha/esma3ha-8.jpg",
-        "assets/events/esma3ha/esma3ha-9.jpg"
-      ]
-    },
-    {
-      id: "16-days-activism-2026",
-      date: "December 1, 2026",
-      title: "16 Days of Activism — Mixed Football Tournament",
-      category: "Events",
-      featured: true,
-      shortDescription:
-        "Partnered with ONFP (Le Kef) under the EU-funded SILA project (Enabel & AECID) for an awareness day and mixed football tournament: « Sport is for everyone ».",
-      fullDescription:
-        "As a partner and co-organizer during the 16 Days of Activism against gender-based violence, 3ZERO Campus Club INTeK hosted awareness activities and a mixed football tournament uniting girls and boys around equality, respect, and solidarity—in partnership with the Office National de la Famille et de la Population (Délégation régionale du Kef) under the EU-funded SILA project implemented by Enabel and AECID.",
-      location: "Le Kef",
-      image: "assets/events/16-days-activism/activism-1.jpg",
-      gallery: [
-        "assets/events/16-days-activism/activism-1.jpg",
-        "assets/events/16-days-activism/activism-2.jpg",
-        "assets/events/16-days-activism/activism-3.jpg",
-        "assets/events/16-days-activism/activism-4.jpg",
-        "assets/events/16-days-activism/activism-5.jpg",
-        "assets/events/16-days-activism/activism-6.jpg",
-        "assets/events/16-days-activism/activism-7.jpg",
-        "assets/events/16-days-activism/activism-8.jpg",
-        "assets/events/16-days-activism/activism-9.jpg",
-        "assets/events/16-days-activism/activism-10.jpg",
-        "assets/events/16-days-activism/activism-11.jpg"
-      ]
-    },
-    {
-      id: "it-house-collab-2026",
-      date: "November 30, 2026",
-      title: "Collaboration: 3ZERO Campus Club INTeK × IT House",
-      category: "Projects",
-      featured: true,
-      shortDescription:
-        "New partnership uniting 3ZERO Campus Club INTeK and IT House around innovation, creativity, and shared positive impact.",
-      fullDescription:
-        "On November 30, 2026, 3ZERO Campus Club INTeK announced a new collaboration with IT House—bringing together two communities driven by innovation, creativity, and a shared ambition to create meaningful opportunities and positive impact.",
-      location: "INTeK · Partnership",
-      image: "assets/activities/it-house-collab/it-house-1.jpg",
-      gallery: [
-        "assets/activities/it-house-collab/it-house-1.jpg"
-      ]
-    },
-    {
-      id: "kickoff-2026-2027",
-      date: "November 20, 2026",
-      title: "Kick-Off 2026–2027 at City of Sciences",
-      category: "Events",
-      featured: true,
-      shortDescription:
-        "Launching the 2026–2027 season at Cité des Sciences with new goals, fresh energy, teamwork, and stronger connections.",
-      fullDescription:
-        "On November 20, 2026, 3ZERO Campus Club INTeK held its 2026–2027 Kick-Off at the City of Sciences (Cité des Sciences)—marking the beginning of a new journey filled with motivation, collaboration, and shared ambitions.",
-      location: "Cité des Sciences · Tunis",
-      image: "assets/events/kickoff-2026-2027/kickoff-1.jpg",
-      gallery: [
-        "assets/events/kickoff-2026-2027/kickoff-1.jpg",
-        "assets/events/kickoff-2026-2027/kickoff-2.jpg",
-        "assets/events/kickoff-2026-2027/kickoff-3.jpg"
-      ]
-    },
     {
       id: "ecofest-2026",
       date: "April 4, 2026",
@@ -406,7 +219,9 @@ window.THREE_ZERO_DATA = {
         "3ZERO Campus Club INTeK represented INTeK at ECOFEST in FSEG Nabeul, exchanging with fellow student clubs and championing youth-led sustainability.",
       fullDescription:
         "On Saturday, April 4, 2026, 3ZERO Campus Club INTeK participated in ECOFEST hosted at FSEG Nabeul—a gathering dedicated to youth engagement for a sustainable future. Members connected with other university clubs to share ideas and promote environmental responsibility and sustainable development, reflecting the commitment of INTeK engineering students.",
-      location: "FSEG Nabeul",
+
+      fullDescriptionFr:
+        "Le 3ZERO Campus Club INTeK a participé à ECOFEST à FSEG Nabeul — un événement dédié à l'engagement des jeunes pour un avenir durable. Les membres ont échangé avec d'autres clubs universitaires pour partager des idées et promouvoir la responsabilité environnementale.",      location: "FSEG Nabeul",
       image: "assets/events/ecofest/ecofest-1.png",
       gallery: [
         "assets/events/ecofest/ecofest-1.png",
@@ -426,7 +241,9 @@ window.THREE_ZERO_DATA = {
         "Installed waste bins across INTeK classrooms to encourage daily waste sorting, cleanliness, and eco-responsible habits on campus.",
       fullDescription:
         "On Thursday, February 12, 2026, as part of promoting good environmental practices inside the institute, 3ZERO Campus Club INTeK launched an initiative to install waste bins in classrooms. This practical action raises daily awareness around cleanliness and responsible waste management, helping create a healthier, more respectful learning environment.",
-      location: "INTeK Campus Classrooms",
+
+      fullDescriptionFr:
+        "Le jeudi 12 février 2026, dans le cadre de la promotion de bonnes pratiques environnementales, le 3ZERO Campus Club INTeK a installé des poubelles dans les salles de classe. Cette action concrète sensibilise chaque jour à la propreté et au tri des déchets.",      location: "INTeK Campus Classrooms",
       image: "assets/activities/eco-bins/eco-bins-1.png",
       gallery: [
         "assets/activities/eco-bins/eco-bins-1.png",
@@ -444,7 +261,9 @@ window.THREE_ZERO_DATA = {
         "Visual awareness campaign across INTeK promoting shared responsibility: « النظافة مسؤولية الجميع » (Cleanliness is everyone's responsibility).",
       fullDescription:
         "On Wednesday, January 28, 2026, 3ZERO Campus Club INTeK organized an awareness campaign encouraging students to preserve the cleanliness and integrity of shared learning spaces. Through posters and visual messages placed across the institute, the club highlighted simple daily habits—using bins, respecting classroom furniture, and embracing collective civic responsibility.",
-      location: "INTeK Campus",
+
+      fullDescriptionFr:
+        "Le mercredi 28 janvier 2026, le 3ZERO Campus Club INTeK a organisé une campagne de sensibilisation pour préserver la propreté des espaces d'apprentissage partagés. Affiches et messages visuels rappelaient des gestes simples : utiliser les poubelles, respecter les meubles et faire preuve de responsabilité collective.",      location: "INTeK Campus",
       image: "assets/activities/cleanliness-campaign/cleanliness-1.png",
       gallery: [
         "assets/activities/cleanliness-campaign/cleanliness-1.png",
@@ -463,7 +282,9 @@ window.THREE_ZERO_DATA = {
         "A high-energy welcome day featuring interactive quizzes, team games, and a leadership workshop to unite new members around 3ZERO values.",
       fullDescription:
         "Our Integration Day brought new and returning students together under the banner of commitment, sharing, and discovery. Participants explored the 3ZERO Campus Club INTeK vision through playful activities, interactive quizzes, and a leadership workshop—strengthening group cohesion, creativity, and teamwork.",
-      location: "INTeK Campus",
+
+      fullDescriptionFr:
+        "Notre Journée d'intégration a réuni les nouveaux et anciens étudiants autour de l'engagement, du partage et de la découverte. Au programme : activités ludiques, quiz interactifs et atelier de leadership pour renforcer la cohésion et la créativité.",      location: "INTeK Campus",
       image: "assets/events/integration-day/integration-1.png",
       gallery: [
         "assets/events/integration-day/integration-1.png",
@@ -483,7 +304,9 @@ window.THREE_ZERO_DATA = {
         "Hands-on student training led by Blaidi Mohamed Aziz (Leader Pôle Projet, GBM2) introducing AI agents: Understand · Explore · Apply.",
       fullDescription:
         "Hosted in Salle 11 at INTeK from 09:00 to 12:00 and led by Blaidi Mohamed Aziz (Project Officer / Leader Pôle Projet, GBM2), this workshop introduced students to AI agents through practical exploration and real-world applications.",
-      location: "Salle 11 · INTeK Campus",
+
+      fullDescriptionFr:
+        "Animé en salle 11 à INTeK de 09h00 à 12h00 par Blaidi Mohamed Aziz (Leader Pôle Projet, GBM2), cet atelier a présenté les agents IA par l'exploration pratique et des applications concrètes : Comprendre · Explorer · Appliquer.",      location: "Salle 11 · INTeK Campus",
       image: "assets/activities/workshops/ai-agents-poster.png",
       gallery: [
         "assets/activities/workshops/ai-agents-poster.png",
@@ -507,7 +330,9 @@ window.THREE_ZERO_DATA = {
         "Training session helping INTeK students build strong LinkedIn profiles, grow their professional network, and showcase impact projects.",
       fullDescription:
         "A dedicated Formation LinkedIn session empowering students to present their academic journey, soft skills, and club involvement effectively to recruiters and partners. (Additional details and date to be updated by the club.)",
-      location: "INTeK Campus",
+
+      fullDescriptionFr:
+        "Une formation LinkedIn dédiée pour aider les étudiants d'INTeK à présenter leur parcours académique, leurs compétences et leurs engagements de club aux recruteurs et partenaires. (Détails et date à venir.)",      location: "INTeK Campus",
       image: "assets/activities/workshops/linkedin-training.png",
       gallery: [
         "assets/activities/workshops/linkedin-training.png"
@@ -523,7 +348,9 @@ window.THREE_ZERO_DATA = {
         "Campus health awareness session dedicated to HPV prevention, breast cancer awareness, and student well-being.",
       fullDescription:
         "An impactful health awareness initiative organized at INTeK focusing on HPV and breast cancer prevention, open dialogue, and access to reliable health information for the student community. (Additional details and date to be updated by the club.)",
-      location: "INTeK Campus",
+
+      fullDescriptionFr:
+        "Une initiative de sensibilisation à la santé organisée à INTeK, axée sur la prévention du HPV et du cancer du sein, le dialogue ouvert et l'accès à une information fiable pour la communauté étudiante. (Détails et date à venir.)",      location: "INTeK Campus",
       image: "assets/activities/hpv-breast-cancer/hpv-awareness-1.png",
       gallery: [
         "assets/activities/hpv-breast-cancer/hpv-awareness-1.png",
@@ -547,7 +374,9 @@ window.THREE_ZERO_DATA = {
         "Pink October campus mobilization raising awareness and solidarity around breast cancer screening and prevention.",
       fullDescription:
         "3ZERO Campus Club INTeK joined the Octobre Rose movement on campus to inform, support, and engage students in solidarity and health awareness. (Additional details and date to be updated by the club.)",
-      location: "INTeK Campus",
+
+      fullDescriptionFr:
+        "Le 3ZERO Campus Club INTeK a rejoint le mouvement Octobre Rose sur le campus pour informer, soutenir et mobiliser les étudiants autour de la sensibilisation et de la solidarité. (Détails et date à venir.)",      location: "INTeK Campus",
       image: "assets/activities/octobre-rose/octobre-rose-1.png",
       gallery: [
         "assets/activities/octobre-rose/octobre-rose-1.png",
@@ -569,7 +398,9 @@ window.THREE_ZERO_DATA = {
         "Collaborative team-building session strengthening cohesion, communication, and collective energy across all three club poles.",
       fullDescription:
         "A dedicated Team Building moment bringing together members of 3ZERO Campus Club INTeK to build trust, spark creativity, and align on upcoming campus initiatives. (Additional details and date to be updated by the club.)",
-      location: "INTeK",
+
+      fullDescriptionFr:
+        "Un moment de Team Building réunissant les membres du 3ZERO Campus Club INTeK pour renforcer la confiance, stimuler la créativité et aligner les initiatives à venir. (Détails et date à venir.)",      location: "INTeK",
       image: "assets/events/team-building/team-building-1.png",
       gallery: [
         "assets/events/team-building/team-building-1.png",
@@ -581,43 +412,8 @@ window.THREE_ZERO_DATA = {
     }
   ],
 
-  // Complete Authentic Club Photography Gallery (all club photos)
+  // Complete Authentic Club Photography Gallery (all 50+ club photos)
   gallery: [
-    // Recent Facebook Updates (Nov - Dec 2026)
-    { src: "assets/events/convergences-tunisie/convergences-1.jpg", caption: "7th Convergences Tunisie Forum at INSAT (Dec 2026)", category: "Events" },
-    { src: "assets/events/convergences-tunisie/convergences-2.jpg", caption: "Convergences Tunisie — INTeK engineering students", category: "Events" },
-    { src: "assets/events/convergences-tunisie/convergences-3.jpg", caption: "Convergences Tunisie — Sustainability & innovation", category: "Events" },
-    { src: "assets/events/convergences-tunisie/convergences-4.jpg", caption: "Convergences Tunisie 2026 — INTeK delegation at INSAT", category: "Events" },
-    { src: "assets/events/convergences-tunisie/convergences-5.jpg", caption: "Convergences Tunisie 2026 — Panel session", category: "Events" },
-    { src: "assets/events/convergences-tunisie/convergences-6.jpg", caption: "Convergences Tunisie 2026 — 3ZERO trophies on stage", category: "Events" },
-    { src: "assets/events/convergences-tunisie/convergences-7.jpg", caption: "Convergences Tunisie 2026 — Speakers & dialogue", category: "Events" },
-    { src: "assets/events/convergences-tunisie/convergences-8.jpg", caption: "Convergences Tunisie 2026 — Auditorium audience", category: "Events" },
-    { src: "assets/events/convergences-tunisie/convergences-9.jpg", caption: "Convergences Tunisie 2026 — Opening ceremony at INSAT", category: "Events" },
-    { src: "assets/events/esma3ha/esma3ha-1.jpg", caption: "« ESMA3HA » Film Screening & Ceremony (Dec 3, 2026)", category: "Events" },
-    { src: "assets/events/esma3ha/esma3ha-2.jpg", caption: "« ESMA3HA » — 16 Days of Activism closing", category: "Events" },
-    { src: "assets/events/esma3ha/esma3ha-3.jpg", caption: "« ESMA3HA » — Recognition & awards", category: "Events" },
-    { src: "assets/events/esma3ha/esma3ha-4.jpg", caption: "« ESMA3HA » — Organizing team & players", category: "Events" },
-    { src: "assets/events/esma3ha/esma3ha-5.jpg", caption: "16 Days of Activism — Awareness stand", category: "Events" },
-    { src: "assets/events/esma3ha/esma3ha-6.jpg", caption: "« ESMA3HA » — Certificates on stage", category: "Events" },
-    { src: "assets/events/esma3ha/esma3ha-7.jpg", caption: "« ESMA3HA » — Certificates of appreciation", category: "Events" },
-    { src: "assets/events/esma3ha/esma3ha-8.jpg", caption: "« ESMA3HA » — Organizing team recognition", category: "Events" },
-    { src: "assets/events/esma3ha/esma3ha-9.jpg", caption: "« ESMA3HA » — Official film poster", category: "Events" },
-    { src: "assets/events/16-days-activism/activism-1.jpg", caption: "16 Days of Activism — Mixed Football Tournament", category: "Events" },
-    { src: "assets/events/16-days-activism/activism-2.jpg", caption: "Sport is for everyone — ONFP / SILA partnership", category: "Events" },
-    { src: "assets/events/16-days-activism/activism-3.jpg", caption: "16 Days of Activism — Inclusion & solidarity", category: "Events" },
-    { src: "assets/events/16-days-activism/activism-4.jpg", caption: "Equal Goals Cup — Organizing volunteers", category: "Events" },
-    { src: "assets/events/16-days-activism/activism-5.jpg", caption: "Equal Goals Cup — Mixed teams in action", category: "Events" },
-    { src: "assets/events/16-days-activism/activism-6.jpg", caption: "Equal Goals Cup — Medal ceremony", category: "Events" },
-    { src: "assets/events/16-days-activism/activism-7.jpg", caption: "Equal Goals Cup — Players united", category: "Events" },
-    { src: "assets/events/16-days-activism/activism-8.jpg", caption: "16 Days of Activism — Interactive quiz cards", category: "Events" },
-    { src: "assets/events/16-days-activism/activism-9.jpg", caption: "Equal Goals Cup — Team briefing on the pitch", category: "Events" },
-    { src: "assets/events/16-days-activism/activism-10.jpg", caption: "Equal Goals Cup — Trophy & medals", category: "Events" },
-    { src: "assets/events/16-days-activism/activism-11.jpg", caption: "Equal Goals Cup — Tournament squad", category: "Events" },
-    { src: "assets/activities/it-house-collab/it-house-1.jpg", caption: "3ZERO Campus Club INTeK × IT House Collaboration", category: "Club & Team" },
-    { src: "assets/events/kickoff-2026-2027/kickoff-1.jpg", caption: "Kick-Off 2026–2027 at City of Sciences", category: "Events" },
-    { src: "assets/events/kickoff-2026-2027/kickoff-2.jpg", caption: "Kick-Off 2026–2027 — Group photo at City of Sciences", category: "Events" },
-    { src: "assets/events/kickoff-2026-2027/kickoff-3.jpg", caption: "Kick-Off 2026–2027 — Join the Movement session", category: "Events" },
-
     // Executive Board
     { src: "assets/team/executive-board.png", caption: "Executive Board — 3ZERO Campus Club INTeK", category: "Club & Team" },
 
@@ -684,6 +480,71 @@ window.THREE_ZERO_DATA = {
     { src: "assets/activities/hpv-breast-cancer/hpv-awareness-7.png", caption: "HPV & Breast Cancer Awareness — Key insights", category: "Awareness" },
     { src: "assets/activities/hpv-breast-cancer/hpv-awareness-8.png", caption: "HPV & Breast Cancer Awareness — Community", category: "Awareness" },
     { src: "assets/activities/hpv-breast-cancer/hpv-awareness-9.png", caption: "HPV & Breast Cancer Awareness — Closing", category: "Awareness" }
+  ],
+
+  // 3D photo folders: one folder per individual event / project /
+  // awareness campaign / campus-durable initiative / club album.
+  // Single source of truth:
+  //   - Folders with `activityId` derive their title, date, category
+  //     and photo list from the matching `activities` entry in js/app.js.
+  //   - Folders with `photos` are asset-only albums (not yet in
+  //     `activities`) and list their real files explicitly.
+  // `category` is the folder filter key; `tab` is the short uppercase
+  // tag shown on the folder tab. Colors come from FOLDER_PALETTE.
+  galleryFolders: [
+    { id: "convergences-tunisie", category: "events", tab: "Convergences · 2025", tabFr: "Convergences · 2025", name: "7th Edition of Convergences Tunisie Forum", nameFr: "7ᵉ édition du Forum Convergences Tunisie", date: "", photos: ["assets/events/convergences-tunisie/convergences-1.jpg", "assets/events/convergences-tunisie/convergences-2.jpg", "assets/events/convergences-tunisie/convergences-3.jpg", "assets/events/convergences-tunisie/convergences-4.jpg", "assets/events/convergences-tunisie/convergences-5.jpg", "assets/events/convergences-tunisie/convergences-6.jpg", "assets/events/convergences-tunisie/convergences-7.jpg", "assets/events/convergences-tunisie/convergences-8.jpg", "assets/events/convergences-tunisie/convergences-9.jpg"] },
+    { id: "esma3ha", category: "events", tab: "ESMA3HA · Film", tabFr: "ESMA3HA · Cinéma", name: "« ESMA3HA » Film Screening & Recognition Ceremony", nameFr: "Projection « ESMA3HA » & cérémonie de reconnaissance", date: "", photos: ["assets/events/esma3ha/esma3ha-1.jpg", "assets/events/esma3ha/esma3ha-2.jpg", "assets/events/esma3ha/esma3ha-3.jpg", "assets/events/esma3ha/esma3ha-4.jpg", "assets/events/esma3ha/esma3ha-5.jpg", "assets/events/esma3ha/esma3ha-6.jpg", "assets/events/esma3ha/esma3ha-7.jpg", "assets/events/esma3ha/esma3ha-8.jpg", "assets/events/esma3ha/esma3ha-9.jpg"] },
+    { id: "16-days-activism", category: "events", tab: "16 Days · Sport", tabFr: "16 Jours · Sport", name: "16 Days of Activism — Mixed Football Tournament", nameFr: "16 jours d'activisme — Tournoi de football mixte", date: "", photos: ["assets/events/16-days-activism/activism-1.jpg", "assets/events/16-days-activism/activism-2.jpg", "assets/events/16-days-activism/activism-3.jpg", "assets/events/16-days-activism/activism-4.jpg", "assets/events/16-days-activism/activism-5.jpg", "assets/events/16-days-activism/activism-6.jpg", "assets/events/16-days-activism/activism-7.jpg", "assets/events/16-days-activism/activism-8.jpg", "assets/events/16-days-activism/activism-9.jpg", "assets/events/16-days-activism/activism-10.jpg", "assets/events/16-days-activism/activism-11.jpg"] },
+    { id: "kickoff-2026-2027", category: "events", tab: "Kick-Off · 2026–27", tabFr: "Kick-Off · 2026–27", name: "Kick-Off 2026–2027 at City of Sciences", nameFr: "Kick-Off 2026–2027 à la Cité des Sciences", date: "", photos: ["assets/events/kickoff-2026-2027/kickoff-1.jpg", "assets/events/kickoff-2026-2027/kickoff-2.jpg", "assets/events/kickoff-2026-2027/kickoff-3.jpg"] },
+    { id: "ecofest-2026", category: "events", tab: "ECOFEST · 2026", tabFr: "ECOFEST · 2026", activityId: "ecofest-2026" },
+    { id: "integration-day-2025", category: "events", tab: "Integration · 2025", tabFr: "Intégration · 2025", activityId: "integration-day-2025" },
+    { id: "team-building", category: "events", tab: "Team Building", tabFr: "Team Building", activityId: "team-building" },
+    { id: "ai-agents-workshop", category: "projects", tab: "AI Agents", tabFr: "Agents IA", activityId: "ai-agents-workshop" },
+    { id: "formation-linkedin", category: "projects", tab: "LinkedIn", tabFr: "LinkedIn", activityId: "formation-linkedin" },
+    { id: "it-house-collab", category: "projects", tab: "3ZERO × IT House", tabFr: "3ZERO × IT House", name: "Collaboration 3ZERO × IT House", nameFr: "Collaboration 3ZERO × IT House", date: "", photos: ["assets/activities/it-house-collab/it-house-1.jpg"] },
+    { id: "classroom-bins-2026", category: "campus-durable", tab: "Éco-Responsable", tabFr: "Éco-Responsable", activityId: "classroom-bins-2026" },
+    { id: "cleanliness-campaign-2026", category: "campus-durable", tab: "Cleanliness", tabFr: "Propreté", activityId: "cleanliness-campaign-2026" },
+    { id: "sensibilisation-hpv-cancer", category: "awareness", tab: "HPV & Cancer", tabFr: "HPV & Cancer", activityId: "sensibilisation-hpv-cancer" },
+    { id: "octobre-rose", category: "awareness", tab: "Octobre Rose", tabFr: "Octobre Rose", activityId: "octobre-rose" },
+    { id: "executive-board", category: "club", tab: "Executive Board", tabFr: "Bureau Exécutif", name: "Executive Board — 3ZERO Campus Club INTeK", nameFr: "Bureau Exécutif — 3ZERO Campus Club INTeK", date: "", photos: ["assets/team/executive-board.png"] }
+  ],
+
+  // Holographic team cards (#team). Only verified members are listed.
+  // The Executive Board group photo is the fallback portrait until
+  // individual portraits exist in assets/team/.
+  // TO ADD A MEMBER: copy one of the commented templates below, fill in
+  // their real name/role/pole and drop their portrait in assets/team/
+  // (set `cutout: true` for transparent PNGs). Leave email/linkedin/
+  // instagram as "" when unknown — the Contact button then falls back
+  // to the verified club email instead of inventing a personal address.
+  teamMembers: [
+    {
+      name: "Blaidi Mohamed Aziz",
+      title: "Leader Pôle Projet · GBM2",
+      titleFr: "Chef du Pôle Projet · GBM2",
+      pole: "Pôle Projet",
+      poleFr: "Pôle Projet",
+      badge: "GBM2",
+      photo: "assets/team/executive-board.png",
+      email: "",
+      linkedin: "",
+      instagram: "",
+      cutout: false
+    }
+    // TEMPLATE — uncomment and edit (do not keep placeholder names live):
+    // {
+    //   name: "First Last",
+    //   title: "Role · GBM?",
+    //   titleFr: "Rôle · GBM?",
+    //   pole: "Pôle Projet",
+    //   poleFr: "Pôle Projet",
+    //   badge: "GBM?",
+    //   photo: "assets/team/first-last.png",
+    //   email: "",
+    //   linkedin: "",
+    //   instagram: "",
+    //   cutout: false
+    // },
   ],
 
   // Interactive Quiz: "How Much Do You Know About 3ZERO?"
@@ -828,5 +689,44 @@ window.THREE_ZERO_DATA = {
       message:
         "Outstanding score! You're a true 3ZERO Changemaker. Follow 3ZERO Campus Club INTeK and help us build a Zero Exclusion, Zero Carbon, Zero Poverty campus!"
     }
-  ]
+  ],
+  // EN/FR dictionary for data-i18n elements (nav toggle + new sections).
+  i18n: {
+    en: {
+      teamEyebrow: "Meet the Team",
+      teamTitle: "The Executive Board",
+      teamSubtitle: "The students leading 3ZERO Campus Club INTeK — poles, projects and events.",
+      foldersHeading: "Browse by album",
+      foldersSub: "Tap a folder to open it, then pick a photo to view it full screen.",
+      galleryPhotosHeading: "All photos",
+      filterAll: "All", filterEvents: "Events", filterProjects: "Projects",
+      filterCampus: "Campus Durable", filterAwareness: "Awareness", filterClub: "Club & Team",
+      contact: "Contact", hint: "Tap to open", viewAll: "View all",
+      viewAllPhotos: (n) => `View all ${n} photo${n === 1 ? "" : "s"}`,
+      photos: (n) => `${n} photo${n === 1 ? "" : "s"}`,
+      comingSoon: "Coming soon",
+      folderComingSoonText: "Photos for this album are coming soon — check back shortly.",
+      statDate: "Date", statLocation: "Location", statCategory: "Category", statPhotos: "Photos",
+      showAllAlbums: (n) => `Show all ${n} albums`, showFewerAlbums: "Show fewer albums",
+      showFewerPhotos: "Show fewer photos"
+    },
+    fr: {
+      teamEyebrow: "Rencontrez l'équipe",
+      teamTitle: "Le Bureau Exécutif",
+      teamSubtitle: "Les étudiant·e·s qui font vivre 3ZERO Campus Club INTeK — pôles, projets et événements.",
+      foldersHeading: "Parcourir par album",
+      foldersSub: "Touchez un dossier pour l'ouvrir, puis choisissez une photo pour la voir en plein écran.",
+      galleryPhotosHeading: "Toutes les photos",
+      filterAll: "Tous", filterEvents: "Événements", filterProjects: "Projets",
+      filterCampus: "Campus Durable", filterAwareness: "Sensibilisation", filterClub: "Club & Équipe",
+      contact: "Contacter", hint: "Appuyez pour ouvrir", viewAll: "Tout voir",
+      viewAllPhotos: (n) => `Voir les ${n} photo${n === 1 ? "" : "s"}`,
+      photos: (n) => `${n} photo${n === 1 ? "" : "s"}`,
+      comingSoon: "Bientôt",
+      folderComingSoonText: "Les photos de cet album arrivent bientôt — revenez vite.",
+      statDate: "Date", statLocation: "Lieu", statCategory: "Catégorie", statPhotos: "Photos",
+      showAllAlbums: (n) => `Afficher les ${n} albums`, showFewerAlbums: "Afficher moins d'albums",
+      showFewerPhotos: "Afficher moins de photos"
+    }
+  }
 };

@@ -39,7 +39,7 @@
 
   function mountSocials() {
     const html = createSocialGroupHTML();
-    ["heroSocials", "clubSocials", "activitiesSocials", "footerSocials", "mobileNavSocials"].forEach(
+    ["heroSocials", "clubSocials", "footerSocials", "mobileNavSocials"].forEach(
       (id) => {
         const el = document.getElementById(id);
         if (el) el.innerHTML = html;
@@ -121,28 +121,40 @@
     }
   }
 
-  function initLanguageToggle() {
-    const toggle = document.getElementById("langToggle");
-    if (!toggle || !DATA.i18n) return;
-    let currentLang = "en";
+  let currentLang = "en";
+  const I18N = DATA.i18n || { en: {}, fr: {} };
+  const t = (key, arg) => {
+    const v = (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key];
+    return typeof v === "function" ? v(arg) : (v || key);
+  };
+  const pick = (obj, field) => (currentLang === "fr" && obj[field + "Fr"] ? obj[field + "Fr"] : obj[field]);
 
-    function applyLanguage(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      const dict = DATA.i18n[lang] || DATA.i18n.en;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) {
-          el.textContent = dict[key];
-        }
-      });
-      toggle.querySelectorAll(".lang-opt").forEach((opt) => {
-        opt.classList.toggle("active", opt.getAttribute("data-lang") === lang);
-      });
+  function setLanguage(lang) {
+    if (!I18N[lang]) return;
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      const active = btn.dataset.lang === lang;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const value = I18N[lang][el.dataset.i18n];
+      if (typeof value === "string") el.textContent = value;
+    });
+    if (currentFolderModal) {
+      // Re-render the open modal in the new language; keep the folder
+      // grid as-is so the modal state is not disturbed.
+      openFolderModal(currentFolderModal);
+    } else {
+      renderGalleryFolders();
+      renderTeam();
     }
+  }
 
-    toggle.addEventListener("click", () => {
-      applyLanguage(currentLang === "en" ? "fr" : "en");
+  function initLanguageToggle() {
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
     });
   }
 
@@ -323,137 +335,6 @@
   }
 
   /* --------------------------------------------------------------------------
-     4. Activités du club + Filter + Pagination + Detail Modal -> Lightbox
-     -------------------------------------------------------------------------- */
-  let activeActivityFilter = "All";
-  let activitiesShowAll = false;
-
-  function renderActivities(filter = activeActivityFilter) {
-    const grid = document.getElementById("activitiesGrid");
-    if (!grid) return;
-
-    activeActivityFilter = filter;
-    const filtered =
-      filter === "All"
-        ? DATA.activities
-        : DATA.activities.filter((a) => a.category === filter);
-
-    const limit = filter === "All" && !activitiesShowAll ? 6 : filtered.length;
-    const items = filtered.slice(0, limit);
-
-    grid.innerHTML = items
-      .map(
-        (act, idx) => `
-      <article class="activity-card">
-        <div class="activity-media">
-          <img src="${act.image}" alt="${act.title}" loading="lazy" />
-          <span class="activity-cat-badge">${act.category}</span>
-          ${filter === "All" && idx < 2 ? `<span class="activity-badge-latest">Latest</span>` : ""}
-        </div>
-        <div class="activity-body">
-          <div class="activity-date">${act.date}</div>
-          <h3 class="activity-title">${act.title}</h3>
-          <p class="activity-desc">${act.shortDescription}</p>
-          <div class="activity-footer">
-            <span class="activity-location">📍 ${act.location}</span>
-            <button type="button" class="btn btn-sm btn-outline" data-activity-id="${act.id}">
-              Learn more
-            </button>
-          </div>
-        </div>
-      </article>`
-      )
-      .join("");
-
-    let moreWrap = document.getElementById("activitiesMoreWrap");
-    if (!moreWrap) {
-      moreWrap = document.createElement("div");
-      moreWrap.id = "activitiesMoreWrap";
-      moreWrap.style.cssText = "text-align:center;margin-top:1.75rem;";
-      grid.parentNode.insertBefore(moreWrap, grid.nextSibling);
-    }
-
-    if (filter === "All" && filtered.length > 6) {
-      moreWrap.innerHTML = `
-        <button type="button" class="btn btn-outline" id="activitiesToggleBtn">
-          ${activitiesShowAll ? "Show fewer activities" : `View all ${filtered.length} activities`}
-        </button>`;
-      document.getElementById("activitiesToggleBtn").addEventListener("click", () => {
-        activitiesShowAll = !activitiesShowAll;
-        renderActivities("All");
-      });
-    } else {
-      moreWrap.innerHTML = "";
-    }
-
-    grid.querySelectorAll("[data-activity-id]").forEach((btn) => {
-      btn.addEventListener("click", () => openActivityModal(btn.getAttribute("data-activity-id")));
-    });
-  }
-
-  function initActivityFilters() {
-    const bar = document.getElementById("activityFilters");
-    if (!bar) return;
-    bar.querySelectorAll(".filter-btn").forEach((btn) => {
-      const cat = btn.getAttribute("data-filter");
-      const count =
-        cat === "All"
-          ? DATA.activities.length
-          : DATA.activities.filter((a) => a.category === cat).length;
-      btn.textContent = `${cat} (${count})`;
-
-      btn.addEventListener("click", () => {
-        bar.querySelectorAll(".filter-btn").forEach((b) => {
-          b.classList.remove("active");
-          b.setAttribute("aria-selected", "false");
-        });
-        btn.classList.add("active");
-        btn.setAttribute("aria-selected", "true");
-        activitiesShowAll = false;
-        renderActivities(cat);
-      });
-    });
-  }
-
-  function openActivityModal(id) {
-    const act = DATA.activities.find((a) => a.id === id);
-    const modal = document.getElementById("activityModal");
-    const body = document.getElementById("modalBody");
-    if (!act || !modal || !body) return;
-
-    body.innerHTML = `
-      <span class="pill-badge pill-live">${act.category} · ${act.date}</span>
-      <h3 id="modalTitle" style="font-family:var(--font-display);font-size:1.45rem;margin:0.75rem 0 0.5rem;">${act.title}</h3>
-      <p style="font-size:0.88rem;font-weight:700;color:var(--green-primary);margin:0 0 0.85rem;">📍 ${act.location}</p>
-      <p style="color:var(--text-muted);margin:0 0 1rem;">${act.fullDescription}</p>
-      <div class="modal-gallery-strip">
-        ${act.gallery
-          .map(
-            (img, i) =>
-              `<img src="${img}" alt="${act.title} photo ${i + 1}" data-modal-img-idx="${i}" loading="lazy" />`
-          )
-          .join("")}
-      </div>
-      <p style="font-size:0.82rem;color:var(--text-muted);margin:0;">
-        Tap any photo to zoom · Source: <a href="${DATA.club.officialClubPageUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">Official INTeK Club Page ↗</a>
-      </p>
-    `;
-
-    body.querySelectorAll("[data-modal-img-idx]").forEach((imgEl) => {
-      imgEl.addEventListener("click", () => {
-        visibleGalleryItems = act.gallery.map((src, i) => ({
-          src,
-          caption: `${act.title} (${i + 1}/${act.gallery.length})`
-        }));
-        openLightbox(Number(imgEl.getAttribute("data-modal-img-idx")));
-      });
-    });
-
-    modal.hidden = false;
-    document.body.style.overflow = "hidden";
-  }
-
-  /* --------------------------------------------------------------------------
      5. Interactive Quiz
      -------------------------------------------------------------------------- */
   const quizQuestions = DATA.quiz.filter((q) => q.active);
@@ -573,7 +454,7 @@
           <button type="button" class="btn btn-accent" id="quizShareBtn">Share My Score</button>
           <button type="button" class="btn btn-primary" id="quizRestartBtn">Restart Quiz</button>
           <a href="#club" class="btn btn-outline">Discover the Club</a>
-          <a href="#activities" class="btn btn-ghost">Explore Our Activities</a>
+          <a href="#gallery" class="btn btn-ghost">Browse the Albums</a>
         </div>
       </div>
     `;
@@ -643,6 +524,14 @@
   let galleryShowAll = false;
   let visibleGalleryItems = DATA.gallery;
 
+  const FOLDER_KEY_TO_GALLERY_CATEGORY = {
+    events: "Events",
+    projects: "Workshops",
+    "campus-durable": "Campus Durable",
+    awareness: "Awareness",
+    club: "Club & Team"
+  };
+
   function renderGallery(filter = activeGalleryFilter) {
     const grid = document.getElementById("galleryGrid");
     if (!grid) return;
@@ -651,7 +540,7 @@
     const filtered =
       filter === "All"
         ? DATA.gallery
-        : DATA.gallery.filter((item) => item.category === filter);
+        : DATA.gallery.filter((item) => item.category === FOLDER_KEY_TO_GALLERY_CATEGORY[filter]);
 
     const limit = filter === "All" && !galleryShowAll ? 12 : filtered.length;
     visibleGalleryItems = filtered.slice(0, limit);
@@ -678,7 +567,7 @@
     if (filter === "All" && filtered.length > 12) {
       toggleWrap.innerHTML = `
         <button type="button" class="btn btn-outline" id="galleryToggleBtn">
-          ${galleryShowAll ? "Show fewer photos" : `View all ${filtered.length} photos`}
+          ${galleryShowAll ? t("showFewerPhotos") : t("viewAllPhotos", filtered.length)}
         </button>`;
       document.getElementById("galleryToggleBtn").addEventListener("click", () => {
         galleryShowAll = !galleryShowAll;
@@ -696,20 +585,27 @@
     });
   }
 
+  function applyGalleryFilter(filter) {
+    const bar = document.getElementById("galleryFilters");
+    if (bar) {
+      bar.querySelectorAll("[data-gallery-filter]").forEach((b) => {
+        const active = b.getAttribute("data-gallery-filter") === filter;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+    }
+    galleryShowAll = false;
+    showAllFolders = false;
+    activeGalleryFilter = filter;
+    renderGalleryFolders();
+    renderGallery(filter);
+  }
+
   function initGalleryFilters() {
     const bar = document.getElementById("galleryFilters");
     if (!bar) return;
     bar.querySelectorAll("[data-gallery-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        bar.querySelectorAll("[data-gallery-filter]").forEach((b) => {
-          b.classList.remove("active");
-          b.setAttribute("aria-selected", "false");
-        });
-        btn.classList.add("active");
-        btn.setAttribute("aria-selected", "true");
-        galleryShowAll = false;
-        renderGallery(btn.getAttribute("data-gallery-filter"));
-      });
+      btn.addEventListener("click", () => applyGalleryFilter(btn.getAttribute("data-gallery-filter")));
     });
   }
 
@@ -734,9 +630,248 @@
     }
   }
 
+  /* --------------------------------------------------------------------------
+     3D Photo Folders (#gallery) + Folder Detail Modal (#folderModal)
+     -------------------------------------------------------------------------- */
+  let showAllFolders = false;
+  let currentFolderModal = null;
+  const FOLDER_PAGE_SIZE = 9;
+  // One vivid accent per category (same hue family as the brand
+  // palette, pushed up in saturation/brightness for a clearer read).
+  const FOLDER_PALETTE = {
+    club: { unit: "#14833f", rgb: "20, 131, 63" },
+    events: { unit: "#1db954", rgb: "29, 185, 84" },
+    "campus-durable": { unit: "#7ed321", rgb: "126, 211, 33" },
+    projects: { unit: "#00b8c4", rgb: "0, 184, 196" },
+    awareness: { unit: "#0077b6", rgb: "0, 119, 182" }
+  };
+  const FOLDER_CATEGORY_LABEL = {
+    club: "filterClub", events: "filterEvents", "campus-durable": "filterCampus",
+    projects: "filterProjects", awareness: "filterAwareness"
+  };
+  // Fan: cards rise well above the flap's top edge, spread and rotate.
+  const FOLDER_FAN = [
+    { x: "-48px", y: "-112px", r: "-12deg" },
+    { x: "0px", y: "-122px", r: "0deg" },
+    { x: "48px", y: "-112px", r: "12deg" }
+  ];
+  // Peek (resting): cards sit inside the folder mouth, their top
+  // edges ~14px below the stage rim, fanned slightly. The front flap
+  // (z 40) covers the lower half, so only the photo tops show.
+  const FOLDER_PEEK = [
+    { x: "-44px", y: "-80px", r: "-6deg" },
+    { x: "-8px", y: "-78px", r: "2deg" },
+    { x: "38px", y: "-80px", r: "6deg" }
+  ];
+
+  // Resolve a folder definition. `activityId` folders derive title,
+  // date, location, description and photos from `activities`;
+  // `photos` folders are asset-only albums defined inline.
+  function resolveFolder(def) {
+    const activity = def.activityId ? DATA.activities.find((a) => a.id === def.activityId) : null;
+    const photos = activity ? activity.gallery : def.photos || [];
+    const captionBySrc = new Map(DATA.gallery.map((g) => [g.src, g.caption]));
+    return {
+      id: def.id,
+      category: def.category,
+      def,
+      activity,
+      // Language-sensitive fields are getters so re-opening the modal
+      // after an EN/FR switch re-reads the current language.
+      get tab() { return pick(def, "tab"); },
+      get name() { return activity ? activity.title : pick(def, "name"); },
+      get date() { return activity ? activity.date : def.date || ""; },
+      get location() { return activity ? activity.location || "" : ""; },
+      get activityCategory() { return activity ? activity.category : def.category; },
+      get description() {
+        return activity
+          ? (currentLang === "fr" && activity.fullDescriptionFr ? activity.fullDescriptionFr : activity.fullDescription)
+          : "";
+      },
+      photos,
+      captionFor: (src) => captionBySrc.get(src) || def.name,
+      palette: FOLDER_PALETTE[def.category] || FOLDER_PALETTE.events,
+      activityId: def.activityId || null
+    };
+  }
+
+  function renderGalleryFolders() {
+    const wrap = document.getElementById("galleryFolders");
+    if (!wrap || !DATA.galleryFolders) return;
+    const all = DATA.galleryFolders.map(resolveFolder)
+      .filter((f) => activeGalleryFilter === "All" || f.category === activeGalleryFilter);
+    const visible = showAllFolders ? all : all.slice(0, FOLDER_PAGE_SIZE);
+
+    wrap.innerHTML = visible.map((folder) => {
+      const count = folder.photos.length;
+      const previews = folder.photos.slice(0, 3).map((src, idx) => {
+        const fan = FOLDER_FAN[Math.min(idx, FOLDER_FAN.length - 1)];
+        const peek = FOLDER_PEEK[Math.min(idx, FOLDER_PEEK.length - 1)];
+        const caption = folder.captionFor(src);
+        return `<span class="folder-item" data-src="${src}" style="--i:${idx - 1};--fan-x:${fan.x};--fan-y:${fan.y};--fan-r:${fan.r};--peek-x:${peek.x};--peek-y:${peek.y};--peek-r:${peek.r}" aria-label="${caption}"><img src="${src}" alt="${caption}" loading="lazy" /></span>`;
+      }).join("");
+      const frontLabel = folder.date && folder.date !== "Details coming soon"
+        ? folder.date
+        : t(FOLDER_CATEGORY_LABEL[folder.category] || "filterEvents");
+      return `<div class="chapter-folder${count === 0 ? " is-empty" : ""}" data-folder-id="${folder.id}" data-category="${folder.category}" data-open="false" role="button" tabindex="0" aria-expanded="false" aria-label="${folder.name} — ${count ? t("photos", count) : t("comingSoon")}" style="--unit:${folder.palette.unit};--folder-rgb:${folder.palette.rgb}">
+        <div class="folder-stage">
+          <div class="folder-shadow" aria-hidden="true"></div>
+          <div class="folder-back" aria-hidden="true">
+            <div class="folder-back-panel"></div>
+          </div>
+          <div class="folder-items">${previews}</div>
+          <div class="folder-back-tab" aria-hidden="true"><span class="folder-tab-label">${folder.tab}</span></div>
+          ${count === 0 ? `<span class="folder-empty">${t("comingSoon")}</span>` : ""}
+          <div class="folder-depth" aria-hidden="true"></div>
+          <div class="folder-front" aria-hidden="true">
+            <span class="folder-front-count">${count ? t("photos", count) : t("comingSoon")}</span>
+            <span class="folder-front-title">${frontLabel}</span>
+          </div>
+        </div>
+        <h4 class="chapter-folder__name">${folder.name}</h4>
+        ${folder.date && folder.date !== "Details coming soon" ? `<p class="chapter-folder__date">${folder.date}</p>` : ""}
+        <div class="folder-foot"><span class="folder-hint">${t("hint")}</span></div>
+      </div>`;
+    }).join("");
+
+    const moreWrap = document.getElementById("galleryFoldersMoreWrap");
+    if (moreWrap) {
+      moreWrap.innerHTML = all.length > FOLDER_PAGE_SIZE
+        ? `<button type="button" class="btn btn-outline" id="galleryFoldersMoreBtn">${showAllFolders ? t("showFewerAlbums") : t("showAllAlbums", all.length)}</button>`
+        : "";
+      moreWrap.querySelector("#galleryFoldersMoreBtn")?.addEventListener("click", () => {
+        showAllFolders = !showAllFolders;
+        renderGalleryFolders();
+      });
+    }
+
+    wrap.querySelectorAll(".chapter-folder").forEach((folderEl) => {
+      const resolved = all.find((f) => f.id === folderEl.dataset.folderId);
+      if (!resolved) return;
+      folderEl.addEventListener("click", () => openFolderModal(resolved));
+      folderEl.addEventListener("keydown", (e) => {
+        if (e.target !== folderEl || (e.key !== "Enter" && e.key !== " ")) return;
+        e.preventDefault();
+        openFolderModal(resolved);
+      });
+    });
+  }
+
+  function openFolderModal(folder) {
+    const modal = document.getElementById("folderModal");
+    if (!modal) return;
+    currentFolderModal = folder;
+    const badge = document.getElementById("folderModalBadge");
+    const title = document.getElementById("folderModalTitle");
+    const subtitle = document.getElementById("folderModalSubtitle");
+    const stats = document.getElementById("folderModalStats");
+    const desc = document.getElementById("folderModalDesc");
+    const grid = document.getElementById("folderModalGrid");
+    if (!badge || !title || !subtitle || !stats || !desc || !grid) return;
+
+    modal.style.setProperty("--unit", folder.palette.unit);
+    badge.textContent = folder.tab;
+    title.textContent = folder.name;
+    subtitle.textContent = [folder.activityCategory, folder.date && folder.date !== "Details coming soon" ? folder.date : ""].filter(Boolean).join(" · ");
+    stats.innerHTML = [
+      [t("statDate"), folder.date && folder.date !== "Details coming soon" ? folder.date : t("comingSoon")],
+      [t("statLocation"), folder.location || folder.activityCategory],
+      [t("statPhotos"), String(folder.photos.length)]
+    ].map(([label, value]) => `<div class="folder-modal__stat"><span class="folder-modal__stat-label">${label}</span><span class="folder-modal__stat-value">${value}</span></div>`).join("");
+    desc.textContent = folder.description || "";
+    grid.innerHTML = folder.photos.length
+      ? folder.photos.map((src) => `<button type="button" class="folder-modal__photo" data-src="${src}" aria-label="${folder.captionFor(src)}"><img src="${src}" alt="${folder.captionFor(src)}" loading="lazy" /></button>`).join("")
+      : `<div class="folder-modal__empty">${t("folderComingSoonText")}</div>`;
+    grid.querySelectorAll(".folder-modal__photo").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        visibleGalleryItems = folder.photos.map((src) => ({ src, caption: folder.captionFor(src) }));
+        openLightbox(folder.photos.indexOf(btn.dataset.src));
+      });
+    });
+
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.getElementById("folderModalClose")?.focus();
+  }
+
+  function closeFolderModal() {
+    const modal = document.getElementById("folderModal");
+    if (modal) modal.hidden = true;
+    currentFolderModal = null;
+    if (document.getElementById("lightbox")?.hidden) document.body.style.overflow = "";
+  }
+
+  /* --------------------------------------------------------------------------
+     Holographic Team Cards (#team)
+     -------------------------------------------------------------------------- */
+  function renderTeam() {
+    const grid = document.getElementById("teamGrid");
+    if (!grid || !DATA.teamMembers) return;
+    if (!DATA.teamMembers.length) { grid.innerHTML = ""; return; }
+
+    grid.innerHTML = DATA.teamMembers.map((m) => {
+      const title = pick(m, "title");
+      const pole = pick(m, "pole");
+      const contactEmail = m.email || DATA.club.email;
+      const links = [m.linkedin && { id: "linkedin", url: m.linkedin }, m.instagram && { id: "instagram", url: m.instagram }].filter(Boolean);
+      const socials = (links.length ? links : DATA.socialLinks.filter((s) => s.active).map((s) => ({ id: s.id, url: s.url })))
+        .map((s) => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" aria-label="${s.id === "linkedin" ? "LinkedIn" : "Instagram"} — ${m.name}">${SOCIAL_SVGS[s.id] || ""}</a>`)
+        .join("");
+      return `<article class="profile-card">
+        ${m.badge ? `<span class="team-sticker-badge">${m.badge}</span>` : ""}
+        <div class="profile-card__body">
+          <div class="profile-card__tile">
+            <img class="profile-card__photo${m.cutout ? " is-cutout" : ""}" src="${m.photo}" alt="${m.name} — ${title}" loading="lazy" />
+            <div class="profile-card__holo" aria-hidden="true"></div>
+            <div class="profile-card__glare" aria-hidden="true"></div>
+            <div class="profile-card__scrim" aria-hidden="true"></div>
+            <div class="profile-card__caption">
+              <div class="profile-card__name">${m.name}</div>
+              <div class="profile-card__role">${title}</div>
+            </div>
+          </div>
+          <div class="profile-card__footer">
+            <img class="profile-card__avatar" src="${m.photo}" alt="" loading="lazy" />
+            <div class="profile-card__pole"><span class="profile-card__dot" aria-hidden="true"></span><span>${pole}</span></div>
+            <a class="profile-card__contact" href="mailto:${contactEmail}">${t("contact")}</a>
+          </div>
+        </div>
+        ${socials ? `<div class="team__socials">${socials}</div>` : ""}
+      </article>`;
+    }).join("");
+
+    bindTeamTilt(grid);
+  }
+
+  function bindTeamTilt(grid) {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    grid.querySelectorAll(".profile-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const py = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        card.style.setProperty("--pc-rotate-x", `${(-py * 8).toFixed(2)}deg`);
+        card.style.setProperty("--pc-rotate-y", `${(px * 8).toFixed(2)}deg`);
+        card.style.setProperty("--pc-shift-x", `${(px * 6).toFixed(2)}px`);
+        card.style.setProperty("--pc-shift-y", `${(py * 6).toFixed(2)}px`);
+        card.style.setProperty("--pc-light-x", `${((px + 1) / 2) * 100}%`);
+        card.style.setProperty("--pc-light-y", `${((py + 1) / 2) * 100}%`);
+        card.style.setProperty("--pc-active", "1");
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--pc-rotate-x", "0deg");
+        card.style.setProperty("--pc-rotate-y", "0deg");
+        card.style.setProperty("--pc-shift-x", "0px");
+        card.style.setProperty("--pc-shift-y", "0px");
+        card.style.setProperty("--pc-light-x", "50%");
+        card.style.setProperty("--pc-light-y", "50%");
+        card.style.setProperty("--pc-active", "0");
+      });
+    });
+  }
+
   function initModalsAndLightbox() {
-    const actModal = document.getElementById("activityModal");
-    const actClose = document.getElementById("modalClose");
     const standModal = document.getElementById("standModal");
     const standClose = document.getElementById("standModalClose");
     const lb = document.getElementById("lightbox");
@@ -744,18 +879,25 @@
     const lbPrev = document.getElementById("lightboxPrev");
     const lbNext = document.getElementById("lightboxNext");
 
+    const folderModal = document.getElementById("folderModal");
+    const folderModalClose = document.getElementById("folderModalClose");
+
     function closeAll() {
-      if (actModal) actModal.hidden = true;
       if (standModal) standModal.hidden = true;
       if (lb) lb.hidden = true;
-      document.body.style.overflow = "";
+      closeFolderModal();
     }
 
-    if (actClose) actClose.addEventListener("click", closeAll);
     if (standClose) standClose.addEventListener("click", closeAll);
     if (lbClose) lbClose.addEventListener("click", closeAll);
+    if (folderModalClose) folderModalClose.addEventListener("click", closeFolderModal);
+    if (folderModal) {
+      folderModal.addEventListener("click", (e) => {
+        if (e.target === folderModal) closeFolderModal();
+      });
+    }
 
-    [actModal, standModal].forEach((m) => {
+    [standModal].forEach((m) => {
       if (m) {
         m.addEventListener("click", (e) => {
           if (e.target === m) closeAll();
@@ -782,7 +924,14 @@
     }
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeAll();
+      if (e.key === "Escape") {
+        if (lb && !lb.hidden) {
+          lb.hidden = true;
+          if (folderModal?.hidden) document.body.style.overflow = "";
+        } else {
+          closeAll();
+        }
+      }
       if (lb && !lb.hidden) {
         if (e.key === "ArrowLeft") lbPrev?.click();
         if (e.key === "ArrowRight") lbNext?.click();
@@ -802,12 +951,12 @@
     renderClubInfo();
     renderCollaborations();
     renderPoles();
-    renderActivities("All");
-    initActivityFilters();
     renderQuizQuestion();
     renderStand();
     renderGallery("All");
     initGalleryFilters();
+    renderGalleryFolders();
+    renderTeam();
     initModalsAndLightbox();
     initRevealAndCounters();
   });
