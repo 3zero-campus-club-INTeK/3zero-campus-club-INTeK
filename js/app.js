@@ -139,6 +139,10 @@
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
+    document.querySelectorAll("[data-nav]").forEach((el) => {
+      const v = t(el.getAttribute("data-nav"));
+      if (typeof v === "string") el.textContent = v;
+    });
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const value = I18N[lang][el.dataset.i18n];
       if (typeof value === "string") el.textContent = value;
@@ -441,6 +445,8 @@
     const q = quizQuestions[quizIndex];
     const isCorrect = selectedIdx === q.correctIndex;
     if (isCorrect) quizScore += 1;
+    const scoreEl = document.querySelector(".quiz-progress-meta span:last-child");
+    if (scoreEl) scoreEl.textContent = t("quizScore", quizScore, quizQuestions.length);
 
     const buttons = document.querySelectorAll("#quizShell .quiz-option");
     buttons.forEach((btn, idx) => {
@@ -1104,14 +1110,15 @@
     badge.textContent = folder.tab;
     title.textContent = folder.name;
     subtitle.textContent = [folder.activityCategory, folder.date && folder.date !== "Details coming soon" ? folder.date : ""].filter(Boolean).join(" · ");
-    stats.innerHTML = [
-      [t("statDate"), folder.date && folder.date !== "Details coming soon" ? folder.date : t("comingSoon")],
-      [t("statLocation"), folder.location || folder.activityCategory],
+    const statTiles = [
+      ...(folder.date && folder.date !== "Details coming soon" ? [[t("statDate"), folder.date]] : []),
+      ...(folder.location ? [[t("statLocation"), folder.location]] : []),
       [t("statPhotos"), String(folder.photos.length)]
-    ].map(([label, value]) => `<div class="folder-modal__stat"><span class="folder-modal__stat-label">${label}</span><span class="folder-modal__stat-value">${value}</span></div>`).join("");
+    ];
+    stats.innerHTML = statTiles.map(([label, value]) => `<div class="folder-modal__stat"><span class="folder-modal__stat-label">${label}</span><span class="folder-modal__stat-value">${value}</span></div>`).join("");
     desc.textContent = folder.description || "";
     grid.innerHTML = folder.photos.length
-      ? folder.photos.map((src) => `<button type="button" class="folder-modal__photo" data-src="${src}" aria-label="${folder.captionFor(src)}"><img src="${src}" alt="${folder.captionFor(src)}" loading="lazy" /></button>`).join("")
+      ? folder.photos.map((src) => `<button type="button" class="folder-modal__photo" data-src="${src}" aria-label="${folder.captionFor(src)}"><img src="${src}" alt="${folder.captionFor(src)}" loading="eager" onerror="this.style.display='none'" /></button>`).join("")
       : `<div class="folder-modal__empty">${t("folderComingSoonText")}</div>`;
     grid.querySelectorAll(".folder-modal__photo").forEach((btn) => {
       btn.addEventListener("click", () => {

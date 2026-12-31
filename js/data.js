@@ -17,10 +17,10 @@ window.THREE_ZERO_DATA = {
     officialClubPageUrl: "https://intek.rnu.tn/fr/article/716/3zero-campus-club-intek",
     email: "3Zero.campus.club.intek@intek.u-jendouba.tn",
     logos: {
-      club: "assets/logo/3zero-intek-logo.png",
-      global: "assets/logo/3zero-global-logo.png"
+      club: "assets/logo/3zero-intek-logo.webp",
+      global: "assets/logo/3zero-global-logo.webp"
     },
-    bureauImage: "assets/team/executive-board.png",
+    bureauImage: "assets/team/executive-board.webp",
     introFr:
       "3ZERO Campus Club INTeK est un chapitre universitaire porté par les étudiants du mouvement mondial 3ZERO, qui mobilise les étudiants d'INTeK autour de Zero Exclusion, Zero Carbon et Zero Poverty.",
     intro:
@@ -133,7 +133,7 @@ window.THREE_ZERO_DATA = {
         "Des campagnes de sensibilisation santé et communautaires pour tout le campus"
       ],
       campusActionFr: "À INTeK, nos journées d'intégration, nos team buildings et nos campagnes de sensibilisation (Octobre Rose, HPV & cancer du sein) veillent à ce que chaque étudiant se sente inclus et informé.",
-      image: "assets/events/integration-day/integration-1.png"
+      image: "assets/events/integration-day/integration-1.webp"
     },
     {
       id: "carbon",
@@ -161,7 +161,7 @@ window.THREE_ZERO_DATA = {
         "Campagnes étudiantes de sensibilisation environnementale"
       ],
       campusActionFr: "À INTeK, nous avons installé des bacs de tri dans les salles de classe, mené des campagnes de propreté du campus et représenté INTeK à l'ECOFEST.",
-      image: "assets/activities/eco-bins/eco-bins-1.png"
+      image: "assets/activities/eco-bins/eco-bins-1.webp"
     },
     {
       id: "poverty",
@@ -189,7 +189,7 @@ window.THREE_ZERO_DATA = {
         "Communautés résilientes et accompagnement communautaire"
       ],
       campusActionFr: "À INTeK, nos ateliers IA, nos formations LinkedIn et nos projets d'entrepreneuriat social ouvrent des opportunités concrètes à tous les étudiants.",
-      image: "assets/activities/workshops/ai-agents-poster.png"
+      image: "assets/activities/workshops/ai-agents-poster.webp"
     }
   ],
 
@@ -215,7 +215,7 @@ window.THREE_ZERO_DATA = {
         "Transport écologique",
         "Amélioration des espaces verts"
       ],
-      image: "assets/activities/eco-bins/eco-bins-2.png"
+      image: "assets/activities/eco-bins/eco-bins-2.webp"
     },
     {
       id: "projet",
@@ -237,7 +237,7 @@ window.THREE_ZERO_DATA = {
         "Compétences douces et employabilité",
         "Projets communautaires"
       ],
-      image: "assets/activities/cleanliness-campaign/cleanliness-1.png"
+      image: "assets/activities/cleanliness-campaign/cleanliness-1.webp"
     },
     {
       id: "events-ywc",
@@ -259,7 +259,7 @@ window.THREE_ZERO_DATA = {
         "Compétitions et tournois",
         "Campagnes de sensibilisation"
       ],
-      image: "assets/events/ecofest/ecofest-1.png"
+      image: "assets/events/ecofest/ecofest-1.webp"
     }
   ],
 
@@ -278,13 +278,13 @@ window.THREE_ZERO_DATA = {
 
       fullDescriptionFr:
         "Le 3ZERO Campus Club INTeK a participé à ECOFEST à FSEG Nabeul — un événement dédié à l'engagement des jeunes pour un avenir durable. Les membres ont échangé avec d'autres clubs universitaires pour partager des idées et promouvoir la responsabilité environnementale.",      location: "FSEG Nabeul",
-      image: "assets/events/ecofest/ecofest-1.png",
+      image: "assets/events/ecofest/ecofest-1.webp",
       gallery: [
-        "assets/events/ecofest/ecofest-1.png",
-        "assets/events/ecofest/ecofest-2.png",
-        "assets/events/ecofest/ecofest-3.png",
-        "assets/events/ecofest/ecofest-4.png",
-        "assets/events/ecofest/ecofest-5.png"
+        "assets/events/ecofest/ecofest-1.webp",
+        "assets/events/ecofest/ecofest-2.webp",
+        "assets/events/ecofest/ecofest-3.webp",
+        "assets/events/ecofest/ecofest-4.webp",
+        "assets/events/ecofest/ecofest-5.webp"
       ]
     },
     {
@@ -300,11 +300,11 @@ window.THREE_ZERO_DATA = {
 
       fullDescriptionFr:
         "Le jeudi 12 février 2026, dans le cadre de la promotion de bonnes pratiques environnementales, le 3ZERO Campus Club INTeK a installé des poubelles dans les salles de classe. Cette action concrète sensibilise chaque jour à la propreté et au tri des déchets.",      location: "INTeK Campus Classrooms",
-      image: "assets/activities/eco-bins/eco-bins-1.png",
+      image: "assets/activities/eco-bins/eco-bins-1.webp",
       gallery: [
-        "assets/activities/eco-bins/eco-bins-1.png",
-        "assets/activities/eco-bins/eco-bins-2.png",
-        "assets/activities/eco-bins/eco-bins-3.png"
+        "assets/activities/eco-bins/eco-bins-1.webp",
+        "assets/activities/eco-bins/eco-bins-2.webp",
+        "assets/activities/eco-bins/eco-bins-3.webp"
       ]
     },
     {
@@ -320,12 +320,12 @@ window.THREE_ZERO_DATA = {
 
       fullDescriptionFr:
         "Le mercredi 28 janvier 2026, le 3ZERO Campus Club INTeK a organisé une campagne de sensibilisation pour préserver la propreté des espaces d'apprentissage partagés. Affiches et messages visuels rappelaient des gestes simples : utiliser les poubelles, respecter les meubles et faire preuve de responsabilité collective.",      location: "INTeK Campus",
-      image: "assets/activities/cleanliness-campaign/cleanliness-1.png",
+      image: "assets/activities/cleanliness-campaign/cleanliness-1.webp",
       gallery: [
-        "assets/activities/cleanliness-campaign/cleanliness-1.png",
-        "assets/activities/cleanliness-campaign/cleanliness-2.png",
-        "assets/activities/cleanliness-campaign/cleanliness-3.png",
-        "assets/activities/cleanliness-campaign/cleanliness-4.png"
+        "assets/activities/cleanliness-campaign/cleanliness-1.webp",
+        "assets/activities/cleanliness-campaign/cleanliness-2.webp",
+        "assets/activities/cleanliness-campaign/cleanliness-3.webp",
+        "assets/activities/cleanliness-campaign/cleanliness-4.webp"
       ]
     },
     {
@@ -341,13 +341,13 @@ window.THREE_ZERO_DATA = {
 
       fullDescriptionFr:
         "Notre Journée d'intégration a réuni les nouveaux et anciens étudiants autour de l'engagement, du partage et de la découverte. Au programme : activités ludiques, quiz interactifs et atelier de leadership pour renforcer la cohésion et la créativité.",      location: "INTeK Campus",
-      image: "assets/events/integration-day/integration-1.png",
+      image: "assets/events/integration-day/integration-1.webp",
       gallery: [
-        "assets/events/integration-day/integration-1.png",
-        "assets/events/integration-day/integration-2.png",
-        "assets/events/integration-day/integration-3.png",
-        "assets/events/integration-day/integration-4.png",
-        "assets/events/integration-day/integration-5.png"
+        "assets/events/integration-day/integration-1.webp",
+        "assets/events/integration-day/integration-2.webp",
+        "assets/events/integration-day/integration-3.webp",
+        "assets/events/integration-day/integration-4.webp",
+        "assets/events/integration-day/integration-5.webp"
       ]
     },
     {
@@ -363,17 +363,17 @@ window.THREE_ZERO_DATA = {
 
       fullDescriptionFr:
         "Animé en salle 11 à INTeK de 09h00 à 12h00 par Blaidi Mohamed Aziz (Leader Pôle Projet), cet atelier a présenté les agents IA par l'exploration pratique et des applications concrètes : Comprendre · Explorer · Appliquer.",      location: "Salle 11 · INTeK Campus",
-      image: "assets/activities/workshops/ai-agents-poster.png",
+      image: "assets/activities/workshops/ai-agents-poster.webp",
       gallery: [
-        "assets/activities/workshops/ai-agents-poster.png",
-        "assets/activities/workshops/ai-agents-1.png",
-        "assets/activities/workshops/ai-agents-2.png",
-        "assets/activities/workshops/ai-agents-3.png",
-        "assets/activities/workshops/ai-agents-4.png",
-        "assets/activities/workshops/ai-agents-5.png",
-        "assets/activities/workshops/ai-agents-6.png",
-        "assets/activities/workshops/ai-agents-7.png",
-        "assets/activities/workshops/ai-agents-8.png"
+        "assets/activities/workshops/ai-agents-poster.webp",
+        "assets/activities/workshops/ai-agents-1.webp",
+        "assets/activities/workshops/ai-agents-2.webp",
+        "assets/activities/workshops/ai-agents-3.webp",
+        "assets/activities/workshops/ai-agents-4.webp",
+        "assets/activities/workshops/ai-agents-5.webp",
+        "assets/activities/workshops/ai-agents-6.webp",
+        "assets/activities/workshops/ai-agents-7.webp",
+        "assets/activities/workshops/ai-agents-8.webp"
       ]
     },
     {
@@ -389,9 +389,9 @@ window.THREE_ZERO_DATA = {
 
       fullDescriptionFr:
         "Une formation LinkedIn dédiée pour aider les étudiants d'INTeK à présenter leur parcours académique, leurs compétences et leurs engagements de club aux recruteurs et partenaires. (Détails et date à venir.)",      location: "INTeK Campus",
-      image: "assets/activities/workshops/linkedin-training.png",
+      image: "assets/activities/workshops/linkedin-training.webp",
       gallery: [
-        "assets/activities/workshops/linkedin-training.png"
+        "assets/activities/workshops/linkedin-training.webp"
       ]
     },
     {
@@ -407,17 +407,17 @@ window.THREE_ZERO_DATA = {
 
       fullDescriptionFr:
         "Une initiative de sensibilisation à la santé organisée à INTeK, axée sur la prévention du HPV et du cancer du sein, le dialogue ouvert et l'accès à une information fiable pour la communauté étudiante. (Détails et date à venir.)",      location: "INTeK Campus",
-      image: "assets/activities/hpv-breast-cancer/hpv-awareness-1.png",
+      image: "assets/activities/hpv-breast-cancer/hpv-awareness-1.webp",
       gallery: [
-        "assets/activities/hpv-breast-cancer/hpv-awareness-1.png",
-        "assets/activities/hpv-breast-cancer/hpv-awareness-2.png",
-        "assets/activities/hpv-breast-cancer/hpv-awareness-3.png",
-        "assets/activities/hpv-breast-cancer/hpv-awareness-4.png",
-        "assets/activities/hpv-breast-cancer/hpv-awareness-5.png",
-        "assets/activities/hpv-breast-cancer/hpv-awareness-6.png",
-        "assets/activities/hpv-breast-cancer/hpv-awareness-7.png",
-        "assets/activities/hpv-breast-cancer/hpv-awareness-8.png",
-        "assets/activities/hpv-breast-cancer/hpv-awareness-9.png"
+        "assets/activities/hpv-breast-cancer/hpv-awareness-1.webp",
+        "assets/activities/hpv-breast-cancer/hpv-awareness-2.webp",
+        "assets/activities/hpv-breast-cancer/hpv-awareness-3.webp",
+        "assets/activities/hpv-breast-cancer/hpv-awareness-4.webp",
+        "assets/activities/hpv-breast-cancer/hpv-awareness-5.webp",
+        "assets/activities/hpv-breast-cancer/hpv-awareness-6.webp",
+        "assets/activities/hpv-breast-cancer/hpv-awareness-7.webp",
+        "assets/activities/hpv-breast-cancer/hpv-awareness-8.webp",
+        "assets/activities/hpv-breast-cancer/hpv-awareness-9.webp"
       ]
     },
     {
@@ -433,15 +433,15 @@ window.THREE_ZERO_DATA = {
 
       fullDescriptionFr:
         "Le 3ZERO Campus Club INTeK a rejoint le mouvement Octobre Rose sur le campus pour informer, soutenir et mobiliser les étudiants autour de la sensibilisation et de la solidarité. (Détails et date à venir.)",      location: "INTeK Campus",
-      image: "assets/activities/octobre-rose/octobre-rose-1.png",
+      image: "assets/activities/octobre-rose/octobre-rose-1.webp",
       gallery: [
-        "assets/activities/octobre-rose/octobre-rose-1.png",
-        "assets/activities/octobre-rose/octobre-rose-2.png",
-        "assets/activities/octobre-rose/octobre-rose-3.png",
-        "assets/activities/octobre-rose/octobre-rose-4.png",
-        "assets/activities/octobre-rose/octobre-rose-5.png",
-        "assets/activities/octobre-rose/octobre-rose-6.png",
-        "assets/activities/octobre-rose/octobre-rose-7.png"
+        "assets/activities/octobre-rose/octobre-rose-1.webp",
+        "assets/activities/octobre-rose/octobre-rose-2.webp",
+        "assets/activities/octobre-rose/octobre-rose-3.webp",
+        "assets/activities/octobre-rose/octobre-rose-4.webp",
+        "assets/activities/octobre-rose/octobre-rose-5.webp",
+        "assets/activities/octobre-rose/octobre-rose-6.webp",
+        "assets/activities/octobre-rose/octobre-rose-7.webp"
       ]
     },
     {
@@ -457,13 +457,13 @@ window.THREE_ZERO_DATA = {
 
       fullDescriptionFr:
         "Un moment de Team Building réunissant les membres du 3ZERO Campus Club INTeK pour renforcer la confiance, stimuler la créativité et aligner les initiatives à venir. (Détails et date à venir.)",      location: "INTeK",
-      image: "assets/events/team-building/team-building-1.png",
+      image: "assets/events/team-building/team-building-1.webp",
       gallery: [
-        "assets/events/team-building/team-building-1.png",
-        "assets/events/team-building/team-building-2.png",
-        "assets/events/team-building/team-building-3.png",
-        "assets/events/team-building/team-building-4.png",
-        "assets/events/team-building/team-building-5.png"
+        "assets/events/team-building/team-building-1.webp",
+        "assets/events/team-building/team-building-2.webp",
+        "assets/events/team-building/team-building-3.webp",
+        "assets/events/team-building/team-building-4.webp",
+        "assets/events/team-building/team-building-5.webp"
       ]
     }
   ],
@@ -471,71 +471,71 @@ window.THREE_ZERO_DATA = {
   // Complete Authentic Club Photography Gallery (all 50+ club photos)
   gallery: [
     // Executive Board
-    { src: "assets/team/executive-board.png", caption: "Executive Board — 3ZERO Campus Club INTeK", category: "Club & Team" },
+    { src: "assets/team/executive-board.webp", caption: "Executive Board — 3ZERO Campus Club INTeK", category: "Club & Team" },
 
     // ECOFEST
-    { src: "assets/events/ecofest/ecofest-1.png", caption: "ECOFEST at FSEG Nabeul", category: "Events" },
-    { src: "assets/events/ecofest/ecofest-2.png", caption: "ECOFEST — Exchanging with partner clubs", category: "Events" },
-    { src: "assets/events/ecofest/ecofest-3.png", caption: "ECOFEST — Youth sustainability engagement", category: "Events" },
-    { src: "assets/events/ecofest/ecofest-4.png", caption: "ECOFEST — INTeK delegation", category: "Events" },
-    { src: "assets/events/ecofest/ecofest-5.png", caption: "ECOFEST — FSEG Nabeul highlights", category: "Events" },
+    { src: "assets/events/ecofest/ecofest-1.webp", caption: "ECOFEST at FSEG Nabeul", category: "Events" },
+    { src: "assets/events/ecofest/ecofest-2.webp", caption: "ECOFEST — Exchanging with partner clubs", category: "Events" },
+    { src: "assets/events/ecofest/ecofest-3.webp", caption: "ECOFEST — Youth sustainability engagement", category: "Events" },
+    { src: "assets/events/ecofest/ecofest-4.webp", caption: "ECOFEST — INTeK delegation", category: "Events" },
+    { src: "assets/events/ecofest/ecofest-5.webp", caption: "ECOFEST — FSEG Nabeul highlights", category: "Events" },
 
     // Journée d'intégration
-    { src: "assets/events/integration-day/integration-1.png", caption: "Journée d'intégration (7 Nov 2025)", category: "Events" },
-    { src: "assets/events/integration-day/integration-2.png", caption: "Journée d'intégration — Team activities", category: "Events" },
-    { src: "assets/events/integration-day/integration-3.png", caption: "Journée d'intégration — Leadership workshop", category: "Events" },
-    { src: "assets/events/integration-day/integration-4.png", caption: "Journée d'intégration — Interactive quiz", category: "Events" },
-    { src: "assets/events/integration-day/integration-5.png", caption: "Journée d'intégration — New members welcome", category: "Events" },
+    { src: "assets/events/integration-day/integration-1.webp", caption: "Journée d'intégration (7 Nov 2025)", category: "Events" },
+    { src: "assets/events/integration-day/integration-2.webp", caption: "Journée d'intégration — Team activities", category: "Events" },
+    { src: "assets/events/integration-day/integration-3.webp", caption: "Journée d'intégration — Leadership workshop", category: "Events" },
+    { src: "assets/events/integration-day/integration-4.webp", caption: "Journée d'intégration — Interactive quiz", category: "Events" },
+    { src: "assets/events/integration-day/integration-5.webp", caption: "Journée d'intégration — New members welcome", category: "Events" },
 
     // Team Building
-    { src: "assets/events/team-building/team-building-1.png", caption: "Team Building — 3ZERO Campus Club INTeK", category: "Club & Team" },
-    { src: "assets/events/team-building/team-building-2.png", caption: "Team Building — Group cohesion", category: "Club & Team" },
-    { src: "assets/events/team-building/team-building-3.png", caption: "Team Building — Collaborative games", category: "Club & Team" },
-    { src: "assets/events/team-building/team-building-4.png", caption: "Team Building — Club spirit", category: "Club & Team" },
-    { src: "assets/events/team-building/team-building-5.png", caption: "Team Building — Shared moments", category: "Club & Team" },
+    { src: "assets/events/team-building/team-building-1.webp", caption: "Team Building — 3ZERO Campus Club INTeK", category: "Club & Team" },
+    { src: "assets/events/team-building/team-building-2.webp", caption: "Team Building — Group cohesion", category: "Club & Team" },
+    { src: "assets/events/team-building/team-building-3.webp", caption: "Team Building — Collaborative games", category: "Club & Team" },
+    { src: "assets/events/team-building/team-building-4.webp", caption: "Team Building — Club spirit", category: "Club & Team" },
+    { src: "assets/events/team-building/team-building-5.webp", caption: "Team Building — Shared moments", category: "Club & Team" },
 
     // Initiative Éco-Responsable
-    { src: "assets/activities/eco-bins/eco-bins-1.png", caption: "Initiative Éco-Responsable — Classroom waste bins", category: "Campus Durable" },
-    { src: "assets/activities/eco-bins/eco-bins-2.png", caption: "Initiative Éco-Responsable — Cleaner classrooms", category: "Campus Durable" },
-    { src: "assets/activities/eco-bins/eco-bins-3.png", caption: "Initiative Éco-Responsable — Daily sorting", category: "Campus Durable" },
+    { src: "assets/activities/eco-bins/eco-bins-1.webp", caption: "Initiative Éco-Responsable — Classroom waste bins", category: "Campus Durable" },
+    { src: "assets/activities/eco-bins/eco-bins-2.webp", caption: "Initiative Éco-Responsable — Cleaner classrooms", category: "Campus Durable" },
+    { src: "assets/activities/eco-bins/eco-bins-3.webp", caption: "Initiative Éco-Responsable — Daily sorting", category: "Campus Durable" },
 
     // Sensibilisation
-    { src: "assets/activities/cleanliness-campaign/cleanliness-1.png", caption: "Sensibilisation — Cleanliness & common spaces", category: "Campus Durable" },
-    { src: "assets/activities/cleanliness-campaign/cleanliness-2.png", caption: "Sensibilisation — Visual campus campaign", category: "Campus Durable" },
-    { src: "assets/activities/cleanliness-campaign/cleanliness-3.png", caption: "Sensibilisation — Respect for learning spaces", category: "Campus Durable" },
-    { src: "assets/activities/cleanliness-campaign/cleanliness-4.png", caption: "Sensibilisation — Shared responsibility", category: "Campus Durable" },
+    { src: "assets/activities/cleanliness-campaign/cleanliness-1.webp", caption: "Sensibilisation — Cleanliness & common spaces", category: "Campus Durable" },
+    { src: "assets/activities/cleanliness-campaign/cleanliness-2.webp", caption: "Sensibilisation — Visual campus campaign", category: "Campus Durable" },
+    { src: "assets/activities/cleanliness-campaign/cleanliness-3.webp", caption: "Sensibilisation — Respect for learning spaces", category: "Campus Durable" },
+    { src: "assets/activities/cleanliness-campaign/cleanliness-4.webp", caption: "Sensibilisation — Shared responsibility", category: "Campus Durable" },
 
     // Formation & AI Agents Workshop
-    { src: "assets/activities/workshops/linkedin-training.png", caption: "Formation LinkedIn — Professional branding", category: "Workshops" },
-    { src: "assets/activities/workshops/ai-agents-poster.png", caption: "Introduction to AI Agents Workshop", category: "Workshops" },
-    { src: "assets/activities/workshops/ai-agents-1.png", caption: "AI Agents Workshop — Session highlights", category: "Workshops" },
-    { src: "assets/activities/workshops/ai-agents-2.png", caption: "AI Agents Workshop — Hands-on learning", category: "Workshops" },
-    { src: "assets/activities/workshops/ai-agents-3.png", caption: "AI Agents Workshop — Student participants", category: "Workshops" },
-    { src: "assets/activities/workshops/ai-agents-4.png", caption: "AI Agents Workshop — Exploring AI workflows", category: "Workshops" },
-    { src: "assets/activities/workshops/ai-agents-5.png", caption: "AI Agents Workshop — Practical demo", category: "Workshops" },
-    { src: "assets/activities/workshops/ai-agents-6.png", caption: "AI Agents Workshop — Interactive Q&A", category: "Workshops" },
-    { src: "assets/activities/workshops/ai-agents-7.png", caption: "AI Agents Workshop — Group discussion", category: "Workshops" },
-    { src: "assets/activities/workshops/ai-agents-8.png", caption: "AI Agents Workshop — Closing moment", category: "Workshops" },
+    { src: "assets/activities/workshops/linkedin-training.webp", caption: "Formation LinkedIn — Professional branding", category: "Workshops" },
+    { src: "assets/activities/workshops/ai-agents-poster.webp", caption: "Introduction to AI Agents Workshop", category: "Workshops" },
+    { src: "assets/activities/workshops/ai-agents-1.webp", caption: "AI Agents Workshop — Session highlights", category: "Workshops" },
+    { src: "assets/activities/workshops/ai-agents-2.webp", caption: "AI Agents Workshop — Hands-on learning", category: "Workshops" },
+    { src: "assets/activities/workshops/ai-agents-3.webp", caption: "AI Agents Workshop — Student participants", category: "Workshops" },
+    { src: "assets/activities/workshops/ai-agents-4.webp", caption: "AI Agents Workshop — Exploring AI workflows", category: "Workshops" },
+    { src: "assets/activities/workshops/ai-agents-5.webp", caption: "AI Agents Workshop — Practical demo", category: "Workshops" },
+    { src: "assets/activities/workshops/ai-agents-6.webp", caption: "AI Agents Workshop — Interactive Q&A", category: "Workshops" },
+    { src: "assets/activities/workshops/ai-agents-7.webp", caption: "AI Agents Workshop — Group discussion", category: "Workshops" },
+    { src: "assets/activities/workshops/ai-agents-8.webp", caption: "AI Agents Workshop — Closing moment", category: "Workshops" },
 
     // Octobre Rose
-    { src: "assets/activities/octobre-rose/octobre-rose-1.png", caption: "Octobre Rose — Campus awareness", category: "Awareness" },
-    { src: "assets/activities/octobre-rose/octobre-rose-2.png", caption: "Octobre Rose — Solidarity in action", category: "Awareness" },
-    { src: "assets/activities/octobre-rose/octobre-rose-3.png", caption: "Octobre Rose — Student mobilization", category: "Awareness" },
-    { src: "assets/activities/octobre-rose/octobre-rose-4.png", caption: "Octobre Rose — Information & support", category: "Awareness" },
-    { src: "assets/activities/octobre-rose/octobre-rose-5.png", caption: "Octobre Rose — Pink October at INTeK", category: "Awareness" },
-    { src: "assets/activities/octobre-rose/octobre-rose-6.png", caption: "Octobre Rose — Community engagement", category: "Awareness" },
-    { src: "assets/activities/octobre-rose/octobre-rose-7.png", caption: "Octobre Rose — Together for awareness", category: "Awareness" },
+    { src: "assets/activities/octobre-rose/octobre-rose-1.webp", caption: "Octobre Rose — Campus awareness", category: "Awareness" },
+    { src: "assets/activities/octobre-rose/octobre-rose-2.webp", caption: "Octobre Rose — Solidarity in action", category: "Awareness" },
+    { src: "assets/activities/octobre-rose/octobre-rose-3.webp", caption: "Octobre Rose — Student mobilization", category: "Awareness" },
+    { src: "assets/activities/octobre-rose/octobre-rose-4.webp", caption: "Octobre Rose — Information & support", category: "Awareness" },
+    { src: "assets/activities/octobre-rose/octobre-rose-5.webp", caption: "Octobre Rose — Pink October at INTeK", category: "Awareness" },
+    { src: "assets/activities/octobre-rose/octobre-rose-6.webp", caption: "Octobre Rose — Community engagement", category: "Awareness" },
+    { src: "assets/activities/octobre-rose/octobre-rose-7.webp", caption: "Octobre Rose — Together for awareness", category: "Awareness" },
 
     // Sensibilisation HPV & Cancer des seins
-    { src: "assets/activities/hpv-breast-cancer/hpv-awareness-1.png", caption: "Sensibilisation HPV & Cancer des Seins", category: "Awareness" },
-    { src: "assets/activities/hpv-breast-cancer/hpv-awareness-2.png", caption: "HPV & Breast Cancer Awareness — Session", category: "Awareness" },
-    { src: "assets/activities/hpv-breast-cancer/hpv-awareness-3.png", caption: "HPV & Breast Cancer Awareness — Prevention", category: "Awareness" },
-    { src: "assets/activities/hpv-breast-cancer/hpv-awareness-4.png", caption: "HPV & Breast Cancer Awareness — Dialogue", category: "Awareness" },
-    { src: "assets/activities/hpv-breast-cancer/hpv-awareness-5.png", caption: "HPV & Breast Cancer Awareness — Campus outreach", category: "Awareness" },
-    { src: "assets/activities/hpv-breast-cancer/hpv-awareness-6.png", caption: "HPV & Breast Cancer Awareness — Students engaged", category: "Awareness" },
-    { src: "assets/activities/hpv-breast-cancer/hpv-awareness-7.png", caption: "HPV & Breast Cancer Awareness — Key insights", category: "Awareness" },
-    { src: "assets/activities/hpv-breast-cancer/hpv-awareness-8.png", caption: "HPV & Breast Cancer Awareness — Community", category: "Awareness" },
-    { src: "assets/activities/hpv-breast-cancer/hpv-awareness-9.png", caption: "HPV & Breast Cancer Awareness — Closing", category: "Awareness" }
+    { src: "assets/activities/hpv-breast-cancer/hpv-awareness-1.webp", caption: "Sensibilisation HPV & Cancer des Seins", category: "Awareness" },
+    { src: "assets/activities/hpv-breast-cancer/hpv-awareness-2.webp", caption: "HPV & Breast Cancer Awareness — Session", category: "Awareness" },
+    { src: "assets/activities/hpv-breast-cancer/hpv-awareness-3.webp", caption: "HPV & Breast Cancer Awareness — Prevention", category: "Awareness" },
+    { src: "assets/activities/hpv-breast-cancer/hpv-awareness-4.webp", caption: "HPV & Breast Cancer Awareness — Dialogue", category: "Awareness" },
+    { src: "assets/activities/hpv-breast-cancer/hpv-awareness-5.webp", caption: "HPV & Breast Cancer Awareness — Campus outreach", category: "Awareness" },
+    { src: "assets/activities/hpv-breast-cancer/hpv-awareness-6.webp", caption: "HPV & Breast Cancer Awareness — Students engaged", category: "Awareness" },
+    { src: "assets/activities/hpv-breast-cancer/hpv-awareness-7.webp", caption: "HPV & Breast Cancer Awareness — Key insights", category: "Awareness" },
+    { src: "assets/activities/hpv-breast-cancer/hpv-awareness-8.webp", caption: "HPV & Breast Cancer Awareness — Community", category: "Awareness" },
+    { src: "assets/activities/hpv-breast-cancer/hpv-awareness-9.webp", caption: "HPV & Breast Cancer Awareness — Closing", category: "Awareness" }
   ],
 
   // 3D photo folders: one folder per individual event / project /
@@ -548,21 +548,21 @@ window.THREE_ZERO_DATA = {
   // `category` is the folder filter key; `tab` is the short uppercase
   // tag shown on the folder tab. Colors come from FOLDER_PALETTE.
   galleryFolders: [
-    { id: "convergences-tunisie", category: "events", tab: "Convergences · 2025", tabFr: "Convergences · 2025", name: "7th Edition of Convergences Tunisie Forum", nameFr: "7ᵉ édition du Forum Convergences Tunisie", date: "", photos: ["assets/events/convergences-tunisie/convergences-1.jpg", "assets/events/convergences-tunisie/convergences-2.jpg", "assets/events/convergences-tunisie/convergences-3.jpg", "assets/events/convergences-tunisie/convergences-4.jpg", "assets/events/convergences-tunisie/convergences-5.jpg", "assets/events/convergences-tunisie/convergences-6.jpg", "assets/events/convergences-tunisie/convergences-7.jpg", "assets/events/convergences-tunisie/convergences-8.jpg", "assets/events/convergences-tunisie/convergences-9.jpg"] },
-    { id: "esma3ha", category: "events", tab: "ESMA3HA · Film", tabFr: "ESMA3HA · Cinéma", name: "« ESMA3HA » Film Screening & Recognition Ceremony", nameFr: "Projection « ESMA3HA » & cérémonie de reconnaissance", date: "", photos: ["assets/events/esma3ha/esma3ha-1.jpg", "assets/events/esma3ha/esma3ha-2.jpg", "assets/events/esma3ha/esma3ha-3.jpg", "assets/events/esma3ha/esma3ha-4.jpg", "assets/events/esma3ha/esma3ha-5.jpg", "assets/events/esma3ha/esma3ha-6.jpg", "assets/events/esma3ha/esma3ha-7.jpg", "assets/events/esma3ha/esma3ha-8.jpg", "assets/events/esma3ha/esma3ha-9.jpg"] },
-    { id: "16-days-activism", category: "events", tab: "16 Days · Sport", tabFr: "16 Jours · Sport", name: "16 Days of Activism — Mixed Football Tournament", nameFr: "16 jours d'activisme — Tournoi de football mixte", date: "", photos: ["assets/events/16-days-activism/activism-1.jpg", "assets/events/16-days-activism/activism-2.jpg", "assets/events/16-days-activism/activism-3.jpg", "assets/events/16-days-activism/activism-4.jpg", "assets/events/16-days-activism/activism-5.jpg", "assets/events/16-days-activism/activism-6.jpg", "assets/events/16-days-activism/activism-7.jpg", "assets/events/16-days-activism/activism-8.jpg", "assets/events/16-days-activism/activism-9.jpg", "assets/events/16-days-activism/activism-10.jpg", "assets/events/16-days-activism/activism-11.jpg"] },
-    { id: "kickoff-2026-2027", category: "events", tab: "Kick-Off · 2026–27", tabFr: "Kick-Off · 2026–27", name: "Kick-Off 2026–2027 at City of Sciences", nameFr: "Kick-Off 2026–2027 à la Cité des Sciences", date: "", photos: ["assets/events/kickoff-2026-2027/kickoff-1.jpg", "assets/events/kickoff-2026-2027/kickoff-2.jpg", "assets/events/kickoff-2026-2027/kickoff-3.jpg"] },
+    { id: "convergences-tunisie", category: "events", tab: "Convergences · 2025", tabFr: "Convergences · 2025", name: "7th Edition of Convergences Tunisie Forum", nameFr: "7ᵉ édition du Forum Convergences Tunisie", date: "", photos: ["assets/events/convergences-tunisie/convergences-1.webp", "assets/events/convergences-tunisie/convergences-2.webp", "assets/events/convergences-tunisie/convergences-3.webp", "assets/events/convergences-tunisie/convergences-4.webp", "assets/events/convergences-tunisie/convergences-5.webp", "assets/events/convergences-tunisie/convergences-6.webp", "assets/events/convergences-tunisie/convergences-7.webp", "assets/events/convergences-tunisie/convergences-8.webp", "assets/events/convergences-tunisie/convergences-9.webp"] },
+    { id: "esma3ha", category: "events", tab: "ESMA3HA · Film", tabFr: "ESMA3HA · Cinéma", name: "« ESMA3HA » Film Screening & Recognition Ceremony", nameFr: "Projection « ESMA3HA » & cérémonie de reconnaissance", date: "", photos: ["assets/events/esma3ha/esma3ha-1.webp", "assets/events/esma3ha/esma3ha-2.webp", "assets/events/esma3ha/esma3ha-3.webp", "assets/events/esma3ha/esma3ha-4.webp", "assets/events/esma3ha/esma3ha-5.webp", "assets/events/esma3ha/esma3ha-6.webp", "assets/events/esma3ha/esma3ha-7.webp", "assets/events/esma3ha/esma3ha-8.webp", "assets/events/esma3ha/esma3ha-9.webp"] },
+    { id: "16-days-activism", category: "events", tab: "16 Days · Sport", tabFr: "16 Jours · Sport", name: "16 Days of Activism — Mixed Football Tournament", nameFr: "16 jours d'activisme — Tournoi de football mixte", date: "", photos: ["assets/events/16-days-activism/activism-1.webp", "assets/events/16-days-activism/activism-2.webp", "assets/events/16-days-activism/activism-3.webp", "assets/events/16-days-activism/activism-4.webp", "assets/events/16-days-activism/activism-5.webp", "assets/events/16-days-activism/activism-6.webp", "assets/events/16-days-activism/activism-7.webp", "assets/events/16-days-activism/activism-8.webp", "assets/events/16-days-activism/activism-9.webp", "assets/events/16-days-activism/activism-10.webp", "assets/events/16-days-activism/activism-11.webp"] },
+    { id: "kickoff-2026-2027", category: "events", tab: "Kick-Off · 2026–27", tabFr: "Kick-Off · 2026–27", name: "Kick-Off 2026–2027 at City of Sciences", nameFr: "Kick-Off 2026–2027 à la Cité des Sciences", date: "", photos: ["assets/events/kickoff-2026-2027/kickoff-1.webp", "assets/events/kickoff-2026-2027/kickoff-2.webp", "assets/events/kickoff-2026-2027/kickoff-3.webp"] },
     { id: "ecofest-2026", category: "events", tab: "ECOFEST · 2026", tabFr: "ECOFEST · 2026", activityId: "ecofest-2026" },
     { id: "integration-day-2025", category: "events", tab: "Integration · 2025", tabFr: "Intégration · 2025", activityId: "integration-day-2025" },
     { id: "team-building", category: "events", tab: "Team Building", tabFr: "Team Building", activityId: "team-building" },
     { id: "ai-agents-workshop", category: "projects", tab: "AI Agents", tabFr: "Agents IA", activityId: "ai-agents-workshop" },
     { id: "formation-linkedin", category: "projects", tab: "LinkedIn", tabFr: "LinkedIn", activityId: "formation-linkedin" },
-    { id: "it-house-collab", category: "projects", tab: "3ZERO × IT House", tabFr: "3ZERO × IT House", name: "Collaboration 3ZERO × IT House", nameFr: "Collaboration 3ZERO × IT House", date: "", photos: ["assets/activities/it-house-collab/it-house-1.jpg"] },
+    { id: "it-house-collab", category: "projects", tab: "3ZERO × IT House", tabFr: "3ZERO × IT House", name: "Collaboration 3ZERO × IT House", nameFr: "Collaboration 3ZERO × IT House", date: "", photos: ["assets/activities/it-house-collab/it-house-1.webp"] },
     { id: "classroom-bins-2026", category: "campus-durable", tab: "Éco-Responsable", tabFr: "Éco-Responsable", activityId: "classroom-bins-2026" },
     { id: "cleanliness-campaign-2026", category: "campus-durable", tab: "Cleanliness", tabFr: "Propreté", activityId: "cleanliness-campaign-2026" },
     { id: "sensibilisation-hpv-cancer", category: "awareness", tab: "HPV & Cancer", tabFr: "HPV & Cancer", activityId: "sensibilisation-hpv-cancer" },
     { id: "octobre-rose", category: "awareness", tab: "Octobre Rose", tabFr: "Octobre Rose", activityId: "octobre-rose" },
-    { id: "executive-board", category: "club", tab: "Executive Board", tabFr: "Bureau Exécutif", name: "Executive Board — 3ZERO Campus Club INTeK", nameFr: "Bureau Exécutif — 3ZERO Campus Club INTeK", date: "", photos: ["assets/team/executive-board.png"] }
+    { id: "executive-board", category: "club", tab: "Executive Board", tabFr: "Bureau Exécutif", name: "Executive Board — 3ZERO Campus Club INTeK", nameFr: "Bureau Exécutif — 3ZERO Campus Club INTeK", date: "", photos: ["assets/team/executive-board.webp"] }
   ],
 
   // Animated photo marquee: 4 opposing rows of 420px WebP tiles.
@@ -609,7 +609,7 @@ window.THREE_ZERO_DATA = {
       titleFr: "Chef du Pôle Projet",
       pole: "Pôle Projet",
       poleFr: "Pôle Projet",
-      photo: "assets/team/executive-board.png",
+      photo: "assets/team/executive-board.webp",
       email: "",
       linkedin: "",
       instagram: "",
@@ -623,7 +623,7 @@ window.THREE_ZERO_DATA = {
     //   pole: "Pôle Projet",
     //   poleFr: "Pôle Projet",
     //   badge: "GBM?",
-    //   photo: "assets/team/first-last.png",
+    //   photo: "assets/team/first-last.webp",
     //   email: "",
     //   linkedin: "",
     //   instagram: "",
@@ -888,6 +888,9 @@ window.THREE_ZERO_DATA = {
       footerPoles: "Club Poles", footerActivities: "Club Activities", footerQuiz: "3ZERO Quiz",
       footerGallery: "Gallery",
       footerOfficial: "Official Links & Contact",
+      navHome: "Home", navThreeZero: "3ZERO", navClub: "Our Club", navTeam: "Team",
+      navPoles: "Poles", navGallery: "Gallery", navQuiz: "Quiz", navConnect: "Connect",
+      navConcept: "3ZERO Concept", navClubPoles: "Club Poles", navTakeQuiz: "Take the 3ZERO Quiz",
       footerGlobal: "Global 3ZERO Website (3zero.org)",
       footerIntek: "Official INTeK Club Page",
       quizIntro: "No account needed! Answer 7 quick questions to unlock your 3ZERO Changemaker profile.",
@@ -943,6 +946,9 @@ window.THREE_ZERO_DATA = {
       footerPoles: "Pôles du club", footerActivities: "Activités du club", footerQuiz: "Quiz 3ZERO",
       footerGallery: "Galerie",
       footerOfficial: "Liens officiels & Contact",
+      navHome: "Accueil", navThreeZero: "3ZERO", navClub: "Notre club", navTeam: "Équipe",
+      navPoles: "Pôles", navGallery: "Galerie", navQuiz: "Quiz", navConnect: "Contact",
+      navConcept: "Concept 3ZERO", navClubPoles: "Pôles du club", navTakeQuiz: "Faire le quiz 3ZERO",
       footerGlobal: "Site mondial 3ZERO (3zero.org)",
       footerIntek: "Page officielle du club INTeK",
       quizIntro: "Aucun compte nécessaire ! Répondez à 7 questions rapides pour débloquer votre profil 3ZERO Changemaker.",

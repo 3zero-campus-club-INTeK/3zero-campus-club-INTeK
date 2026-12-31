@@ -18,8 +18,8 @@
     rel="stylesheet"
   />
 
-  <link rel="icon" type="image/png" href="assets/logo/3zero-global-logo.png" />
-  <link rel="stylesheet" href="css/styles.css?v=14" />
+  <link rel="icon" type="image/png" href="assets/logo/3zero-global-logo.webp" />
+  <link rel="stylesheet" href="css/styles.css?v=15" />
 </head>
 <body>
   <!-- Scroll Progress Indicator -->
@@ -30,22 +30,21 @@
     <div class="container nav-container">
       <a href="#home" class="brand-lockup" aria-label="3ZERO Campus Club INTeK Home">
         <img
-          src="assets/logo/3zero-intek-logo.png"
+          src="assets/logo/3zero-intek-logo.webp"
           alt="3ZERO Campus Club INTeK official logo"
           class="brand-logo-club"
         />
       </a>
 
       <nav class="desktop-nav" aria-label="Primary Navigation">
-        <a href="#home" class="nav-link">Home</a>
-        <a href="#three-zero" class="nav-link">3ZERO</a>
-        <a href="#club" class="nav-link">Our Club</a>
-        <a href="#team" class="nav-link">Team</a>
-        <a href="#poles" class="nav-link">Poles</a>
-        <a href="#gallery" class="nav-link">Activities</a>
-        <a href="#quiz" class="nav-link nav-link-quiz">Quiz</a>
-        <a href="#gallery" class="nav-link">Gallery</a>
-        <a href="#connect" class="nav-link">Connect</a>
+        <a href="#home" class="nav-link" data-nav="navHome">Home</a>
+        <a href="#three-zero" class="nav-link" data-nav="navThreeZero">3ZERO</a>
+        <a href="#club" class="nav-link" data-nav="navClub">Our Club</a>
+        <a href="#team" class="nav-link" data-nav="navTeam">Team</a>
+        <a href="#poles" class="nav-link" data-nav="navPoles">Poles</a>
+        <a href="#gallery" class="nav-link" data-nav="navGallery">Gallery</a>
+        <a href="#quiz" class="nav-link nav-link-quiz" data-nav="navQuiz">Quiz</a>
+        <a href="#connect" class="nav-link" data-nav="navConnect">Connect</a>
       </nav>
 
       <div class="nav-actions">
@@ -54,7 +53,7 @@
           <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
         </div>
         <a href="#quiz" class="btn btn-sm btn-primary mobile-quiz-pill">
-          <span>Quiz</span>
+          <span data-nav="navQuiz">Quiz</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
         <button
@@ -75,15 +74,15 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav" id="mobileNav" hidden>
       <nav class="mobile-nav-links" aria-label="Mobile Navigation">
-        <a href="#home" class="mobile-link">Home</a>
-        <a href="#three-zero" class="mobile-link">3ZERO Concept</a>
-        <a href="#club" class="mobile-link">Our Club</a>
-        <a href="#team" class="mobile-link">Team</a>
-        <a href="#poles" class="mobile-link">Club Poles</a>
-        <a href="#gallery" class="mobile-link">Activités du club</a>
-        <a href="#gallery" class="mobile-link">Gallery</a>
-        <a href="#connect" class="mobile-link">Connect</a>
-        <a href="#quiz" class="btn btn-primary btn-block mobile-cta-quiz">Take the 3ZERO Quiz</a>
+        <a href="#home" class="mobile-link" data-nav="navHome">Home</a>
+        <a href="#three-zero" class="mobile-link" data-nav="navConcept">3ZERO Concept</a>
+        <a href="#club" class="mobile-link" data-nav="navClub">Our Club</a>
+        <a href="#team" class="mobile-link" data-nav="navTeam">Team</a>
+        <a href="#poles" class="mobile-link" data-nav="navClubPoles">Club Poles</a>
+        <a href="#gallery" class="mobile-link" data-nav="navGallery">Gallery</a>
+        <a href="#quiz" class="mobile-link" data-nav="navQuiz">Quiz</a>
+        <a href="#connect" class="mobile-link" data-nav="navConnect">Connect</a>
+        <a href="#quiz" class="btn btn-primary btn-block mobile-cta-quiz" data-nav="navTakeQuiz">Take the 3ZERO Quiz</a>
       </nav>
       <div class="mobile-nav-socials" id="mobileNavSocials"></div>
     </div>
@@ -111,7 +110,7 @@
               title="Connected to the global 3ZERO movement"
             >
               <img
-                src="assets/logo/3zero-global-logo.png"
+                src="assets/logo/3zero-global-logo.webp"
                 alt="Global 3ZERO emblem"
                 class="pill-global-img"
               />
@@ -153,21 +152,21 @@
           <div class="hero-card-showcase">
             <div class="hero-logo-frame">
               <img
-                src="assets/logo/3zero-intek-logo.png"
+                src="assets/logo/3zero-intek-logo.webp"
                 alt="3ZERO Campus Club INTeK Official Logo"
                 class="hero-main-logo"
               />
             </div>
 
             <div class="hero-photo-strip">
-              <img src="assets/events/ecofest/ecofest-1.png" alt="ECOFEST FSEG Nabeul" loading="eager" />
-              <img src="assets/activities/eco-bins/eco-bins-1.png" alt="INTeK Classroom Waste Bins" loading="eager" />
-              <img src="assets/events/integration-day/integration-1.png" alt="Club Integration Day" loading="eager" />
+              <img src="assets/events/ecofest/ecofest-1.webp" alt="ECOFEST FSEG Nabeul" loading="eager" />
+              <img src="assets/activities/eco-bins/eco-bins-1.webp" alt="INTeK Classroom Waste Bins" loading="eager" />
+              <img src="assets/events/integration-day/integration-1.webp" alt="Club Integration Day" loading="eager" />
             </div>
 
             <div class="hero-identity-note">
               <img
-                src="assets/logo/3zero-global-logo.png"
+                src="assets/logo/3zero-global-logo.webp"
                 alt="3ZERO International Logo"
                 class="hero-global-thumb"
               />
@@ -208,7 +207,7 @@
       <div class="container">
         <div class="section-header reveal">
           <div class="section-kicker">
-            <img src="assets/logo/3zero-global-logo.png" alt="3ZERO Global Logo" class="kicker-logo" />
+            <img src="assets/logo/3zero-global-logo.webp" alt="3ZERO Global Logo" class="kicker-logo" />
             <span><span data-i18n="threeZeroKicker">Global 3ZERO Initiative</span> · <a href="https://www.3zero.org" target="_blank" rel="noopener noreferrer">3zero.org</a></span>
           </div>
           <h2 class="section-title" data-i18n="threeZeroTitle">What is a 3ZERO World?</h2>
@@ -229,7 +228,7 @@
           <div class="club-media reveal">
             <div class="club-image-card">
               <img
-                src="assets/team/executive-board.png"
+                src="assets/team/executive-board.webp"
                 alt="Executive Board — 3ZERO Campus Club INTeK"
                 class="club-main-img"
                 loading="lazy"
@@ -240,9 +239,9 @@
               </div>
             </div>
             <div class="club-mini-gallery">
-              <img src="assets/events/team-building/team-building-1.png" alt="3ZERO Campus Club INTeK Team Building" loading="lazy" />
-              <img src="assets/activities/workshops/ai-agents-poster.png" alt="Introduction to AI Agents Workshop" loading="lazy" />
-              <img src="assets/activities/octobre-rose/octobre-rose-1.png" alt="Octobre Rose Awareness" loading="lazy" />
+              <img src="assets/events/team-building/team-building-1.webp" alt="3ZERO Campus Club INTeK Team Building" loading="lazy" />
+              <img src="assets/activities/workshops/ai-agents-poster.webp" alt="Introduction to AI Agents Workshop" loading="lazy" />
+              <img src="assets/activities/octobre-rose/octobre-rose-1.webp" alt="Octobre Rose Awareness" loading="lazy" />
             </div>
           </div>
 
@@ -380,9 +379,9 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-logos">
-            <img src="assets/logo/3zero-intek-logo.png" alt="3ZERO Campus Club INTeK Logo" class="footer-logo-club" />
+            <img src="assets/logo/3zero-intek-logo.webp" alt="3ZERO Campus Club INTeK Logo" class="footer-logo-club" />
             <a href="https://www.3zero.org" target="_blank" rel="noopener noreferrer" aria-label="Visit official global 3ZERO website">
-              <img src="assets/logo/3zero-global-logo.png" alt="Official Global 3ZERO Logo" class="footer-logo-global" />
+              <img src="assets/logo/3zero-global-logo.webp" alt="Official Global 3ZERO Logo" class="footer-logo-global" />
             </a>
           </div>
           <p class="footer-desc">
@@ -455,13 +454,13 @@
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">✕</button>
     <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
     <figure class="lightbox-figure">
-      <img src="" alt="" id="lightboxImg" />
+      <img id="lightboxImg" alt="" />
       <figcaption id="lightboxCaption"></figcaption>
     </figure>
     <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">›</button>
   </div>
 
-  <script src="js/data.js?v=14"></script>
-  <script src="js/app.js?v=14"></script>
+  <script src="js/data.js?v=15"></script>
+  <script src="js/app.js?v=15"></script>
 </body>
 </html>
