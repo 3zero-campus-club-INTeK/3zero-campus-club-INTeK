@@ -2402,7 +2402,7 @@ button {
 .folder-modal__photo {
   padding: 0;
   border: 0;
-  background: #ffffff;
+  background: var(--green-dark);
   border-radius: var(--radius-md);
   overflow: hidden;
   cursor: pointer;

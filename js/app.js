@@ -1117,9 +1117,13 @@
     ];
     stats.innerHTML = statTiles.map(([label, value]) => `<div class="folder-modal__stat"><span class="folder-modal__stat-label">${label}</span><span class="folder-modal__stat-value">${value}</span></div>`).join("");
     desc.textContent = folder.description || "";
+    modal.hidden = false;
     grid.innerHTML = folder.photos.length
-      ? folder.photos.map((src) => `<button type="button" class="folder-modal__photo" data-src="${src}" aria-label="${folder.captionFor(src)}"><img src="${src}" alt="${folder.captionFor(src)}" loading="eager" onerror="this.style.display='none'" /></button>`).join("")
+      ? folder.photos.map((src) => `<button type="button" class="folder-modal__photo" data-src="${src}" aria-label="${folder.captionFor(src)}"><img src="${src}" alt="${folder.captionFor(src)}" loading="eager" decoding="sync" onerror="this.style.display='none'" /></button>`).join("")
       : `<div class="folder-modal__empty">${t("folderComingSoonText")}</div>`;
+    grid.querySelectorAll(".folder-modal__photo img").forEach((img) => {
+      if (typeof img.decode === "function") img.decode().catch(() => {});
+    });
     grid.querySelectorAll(".folder-modal__photo").forEach((btn) => {
       btn.addEventListener("click", () => {
         visibleGalleryItems = folder.photos.map((src) => ({ src, caption: folder.captionFor(src) }));
@@ -1127,7 +1131,6 @@
       });
     });
 
-    modal.hidden = false;
     document.body.style.overflow = "hidden";
     document.getElementById("folderModalClose")?.focus();
   }
