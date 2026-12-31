@@ -532,9 +532,236 @@
     club: "Club & Team"
   };
 
+  /* --------------------------------------------------------------------------
+     3D Concave Arc Carousel (#gallery)
+     Concave panoramic cylinder: the centre card faces forward, side cards
+     angle inward and advance slightly on translateZ. The track is an
+     infinite loop, so filtering just rebuilds the card list.
+     -------------------------------------------------------------------------- */
+  const GALLERY_ARC = {
+    // Visible window: each card is placed by its signed slot offset
+    // from the nearest centre; beyond MAX_SLOT cards fade out.
+    MAX_SLOT: 5,
+    SPACING: 1.3,         // slot step as a fraction of card width (0.3 card-width gap)
+    MAX_ANGLE: 46,         // edge-card rotateY, degrees
+    ANGLE_PER_SLOT: 11,    // rotateY per slot (clamped to MAX_ANGLE)
+    MAX_Z: 240,            // how far edge cards advance, px
+    Z_PER_SLOT: 26,        // translateZ step per slot, px
+    FADE_START: 3.6,       // slots beyond this start fading (cards sit further out now)
+    AUTO_SPEED: 0.0006,    // offset units per millisecond at rest (~1 slot / 1.7s)
+    DRAG_FACTOR: 0.0065,  // offset units per pixel dragged
+    SNAP: 0.75,            // fraction of a slot to commit after release
+    CLICK_THRESHOLD: 8     // px — movement below this counts as a tap
+  };
+
+  const galleryArcState = {
+    cards: [],            // DOM card elements, one per visible item
+    items: [],            // visibleGalleryItems snapshot, same order
+    cardW: 240,           // cached --card-w, refreshed on resize/rebuild
+    offset: 0,            // fractional slot offset driving the arc
+    target: 0,            // drag target offset (inertia target)
+    velocity: 0,           // drag velocity, offset units per ms
+    dragging: false,
+    hovering: false,
+    reduceMotion: false,
+    rafId: 0,
+    lastTime: 0,
+    lastX: 0,
+    lastMoveTime: 0,
+    startX: 0,
+    downTime: 0,
+    movedPx: 0,
+    pointerId: null,
+    built: false
+  };
+
+  function gallerySlotAngle(slot) {
+    return Math.max(-GALLERY_ARC.MAX_ANGLE, Math.min(GALLERY_ARC.MAX_ANGLE, slot * GALLERY_ARC.ANGLE_PER_SLOT));
+  }
+
+  function gallerySlotZ(slot) {
+    return Math.min(GALLERY_ARC.MAX_Z, Math.abs(slot) * GALLERY_ARC.Z_PER_SLOT);
+  }
+
+  function gallerySlotX(slot, cardW) {
+    return slot * cardW * GALLERY_ARC.SPACING;
+  }
+
+  function gallerySlotOpacity(slot) {
+    const a = Math.abs(slot);
+    if (a <= GALLERY_ARC.FADE_START) return 1;
+    return Math.max(0, 1 - (a - GALLERY_ARC.FADE_START) * 0.35);
+  }
+
+  function galleryZIndex(slot) {
+    return 100 - Math.round(Math.abs(slot) * 2);
+  }
+
+  // Signed distance from `offset` to the nearest copy of item `i` on
+  // the infinite loop (i ± k * n). Picks the copy closest to centre.
+  function galleryNearestSlot(i, offset, count) {
+    const n = count;
+    const raw = i - offset;
+    return raw - Math.round(raw / n) * n;
+  }
+
+  function galleryCardTransform(slot, cardW) {
+    const x = gallerySlotX(slot, cardW);
+    // Concave arc: left cards (negative slot) tilt +deg, right cards -deg,
+    // so every card's normal leans toward the centre of the stage.
+    const angle = -gallerySlotAngle(slot);
+    const z = gallerySlotZ(slot);
+    return `translate(-50%, -50%) translate3d(${x.toFixed(2)}px, 0, ${z.toFixed(2)}px) rotateY(${angle.toFixed(2)}deg)`;
+  }
+
+  function refreshGalleryCardW() {
+    const carousel = document.getElementById("galleryCarousel");
+    if (!carousel) return;
+    const w = parseFloat(getComputedStyle(carousel).getPropertyValue("--card-w"));
+    if (w > 0) galleryArcState.cardW = w;
+  }
+
+  function renderGalleryArc() {
+    const track = document.getElementById("galleryTrack");
+    if (!track || !galleryArcState.cards.length) return;
+
+    galleryArcState.cards.forEach((card, i) => {
+      const slot = galleryNearestSlot(i, galleryArcState.offset, galleryArcState.cards.length);
+      card.style.transform = galleryCardTransform(slot, galleryArcState.cardW);
+      card.style.opacity = gallerySlotOpacity(slot).toFixed(3);
+      card.style.zIndex = String(galleryZIndex(slot));
+    });
+  }
+
+  function galleryAutoAdvance(dt) {
+    if (galleryArcState.hovering || galleryArcState.dragging || galleryArcState.reduceMotion) return;
+    galleryArcState.offset += GALLERY_ARC.AUTO_SPEED * dt;
+  }
+
+  function galleryInertia(dt) {
+    if (galleryArcState.dragging || galleryArcState.reduceMotion) return;
+    if (Math.abs(galleryArcState.velocity) > 0.0002) {
+      galleryArcState.offset += galleryArcState.velocity * dt;
+      galleryArcState.velocity *= Math.pow(0.12, dt / 1000); // ~0.12 retained per second
+    }
+    if (Math.abs(galleryArcState.velocity) <= 0.0002) galleryArcState.velocity = 0;
+  }
+
+  function galleryTick(now) {
+    const dt = Math.min(50, now - galleryArcState.lastTime);
+    galleryArcState.lastTime = now;
+    galleryAutoAdvance(dt);
+    galleryInertia(dt);
+    renderGalleryArc();
+    galleryArcState.rafId = requestAnimationFrame(galleryTick);
+  }
+
+  function galleryStartLoop() {
+    if (galleryArcState.rafId) return;
+    galleryArcState.lastTime = performance.now();
+    galleryArcState.rafId = requestAnimationFrame(galleryTick);
+  }
+
+  function galleryStopLoop() {
+    if (galleryArcState.rafId) {
+      cancelAnimationFrame(galleryArcState.rafId);
+      galleryArcState.rafId = 0;
+    }
+  }
+
+  function galleryStep(dir) {
+    const n = galleryArcState.items.length;
+    if (!n) return;
+    galleryArcState.velocity = 0;
+    galleryArcState.offset += dir;
+    // Wrap so the offset stays bounded on long loops.
+    galleryArcState.offset = ((galleryArcState.offset % n) + n) % n;
+    renderGalleryArc();
+  }
+
+  function galleryBindPointer(stage) {
+    // No pointer capture: capture retargets the synthesized click to the
+    // stage, which would swallow card taps. Window-level move/up handlers
+    // (guarded by pointerId) keep tracking after the pointer leaves the stage.
+    stage.addEventListener("pointerdown", (e) => {
+      if (galleryArcState.dragging) return;
+      galleryArcState.dragging = true;
+      galleryArcState.pointerId = e.pointerId;
+      galleryArcState.startX = e.clientX;
+      galleryArcState.lastX = e.clientX;
+      galleryArcState.lastMoveTime = performance.now();
+      galleryArcState.downTime = performance.now();
+      galleryArcState.movedPx = 0;
+      galleryArcState.velocity = 0;
+      stage.querySelectorAll(".gallery-card").forEach((c) => c.classList.add("is-dragging"));
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!galleryArcState.dragging || e.pointerId !== galleryArcState.pointerId) return;
+      const now = performance.now();
+      const dx = e.clientX - galleryArcState.lastX;
+      galleryArcState.movedPx += Math.abs(dx);
+      if (dx !== 0) {
+        const dt = Math.max(1, now - galleryArcState.lastMoveTime);
+        galleryArcState.velocity = (dx * GALLERY_ARC.DRAG_FACTOR) / dt;
+      }
+      galleryArcState.offset -= dx * GALLERY_ARC.DRAG_FACTOR;
+      galleryArcState.lastX = e.clientX;
+      galleryArcState.lastMoveTime = now;
+    });
+
+    const endDrag = (e) => {
+      if (!galleryArcState.dragging || e.pointerId !== galleryArcState.pointerId) return;
+      galleryArcState.dragging = false;
+      galleryArcState.pointerId = null;
+      stage.querySelectorAll(".gallery-card").forEach((c) => c.classList.remove("is-dragging"));
+      // Snap to the nearest slot if the drag covered most of one.
+      const frac = galleryArcState.offset - Math.round(galleryArcState.offset);
+      if (Math.abs(frac) > GALLERY_ARC.SNAP - 0.5) {
+        galleryArcState.offset += Math.sign(frac) * (1 - Math.abs(frac));
+      }
+    };
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+
+    // Pause auto-rotation while the pointer hovers (desktop only).
+    if (window.matchMedia("(hover: hover)").matches) {
+      stage.addEventListener("mouseenter", () => { galleryArcState.hovering = true; });
+      stage.addEventListener("mouseleave", () => { galleryArcState.hovering = false; });
+    }
+
+    // Wheel on the stage scrubs the arc (desktop scroll hijack avoided:
+    // only horizontal-ish wheels count; vertical wheel scrolls the page).
+    stage.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      galleryArcState.velocity = 0;
+      galleryArcState.offset -= e.deltaX * 0.0012;
+    }, { passive: false });
+  }
+
+  function gallerySetReduceMotion(reduced) {
+    const carousel = document.getElementById("galleryCarousel");
+    if (!carousel) return;
+    galleryArcState.reduceMotion = reduced;
+    carousel.dataset.reduced = String(reduced);
+    if (reduced) {
+      galleryStopLoop();
+      // Strip mode: clear inline arc transforms so cards flow flat.
+      galleryArcState.cards.forEach((card) => {
+        card.style.transform = "";
+        card.style.opacity = "";
+        card.style.zIndex = "";
+      });
+    } else {
+      renderGalleryArc();
+      galleryStartLoop();
+    }
+  }
+
   function renderGallery(filter = activeGalleryFilter) {
-    const grid = document.getElementById("galleryGrid");
-    if (!grid) return;
+    const track = document.getElementById("galleryTrack");
+    if (!track) return;
 
     activeGalleryFilter = filter;
     const filtered =
@@ -542,10 +769,114 @@
         ? DATA.gallery
         : DATA.gallery.filter((item) => item.category === FOLDER_KEY_TO_GALLERY_CATEGORY[filter]);
 
-    const limit = filter === "All" && !galleryShowAll ? 12 : filtered.length;
+    // Carousel always previews 12 on "All" and the full set on other
+    // filters. "View all photos" reveals the original grid below it
+    // (see renderGalleryGrid) instead of rebuilding the arc.
+    const limit = filter === "All" ? 12 : filtered.length;
     visibleGalleryItems = filtered.slice(0, limit);
 
-    grid.innerHTML = visibleGalleryItems
+    // Rebuild the arc from the filtered set; the loop makes short
+    // categories wrap visually while visibleGalleryItems keeps the
+    // true count for the lightbox counter.
+    galleryArcState.items = visibleGalleryItems;
+    refreshGalleryCardW();
+    galleryArcState.offset = 0;
+    galleryArcState.velocity = 0;
+    galleryArcState.dragging = false;
+
+    track.innerHTML = visibleGalleryItems
+      .map(
+        (item, idx) => `
+      <button type="button" class="gallery-card" data-gallery-idx="${idx}" aria-label="View photo: ${item.caption}">
+        <img src="${item.src}" alt="${item.caption}" loading="lazy" draggable="false" />
+        <span class="gallery-caption-bar">${item.caption}</span>
+      </button>`
+      )
+      .join("");
+
+    galleryArcState.cards = Array.from(track.querySelectorAll(".gallery-card"));
+
+    // Click vs. drag: the stage pointer handlers run first (capture via
+    // pointerdown), so a drag leaves movedPx high and this click is
+    // suppressed. Only a clean tap (< 8px) opens the lightbox.
+    galleryArcState.cards.forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (galleryArcState.movedPx >= GALLERY_ARC.CLICK_THRESHOLD) {
+          e.preventDefault();
+          return;
+        }
+        openLightbox(Number(card.getAttribute("data-gallery-idx")));
+      });
+    });
+
+    if (!galleryArcState.built) {
+      galleryArcState.built = true;
+      const stage = document.getElementById("galleryStage");
+      const carousel = document.getElementById("galleryCarousel");
+      if (stage && carousel) {
+        galleryBindPointer(stage);
+        const prev = document.getElementById("galleryPrev");
+        const next = document.getElementById("galleryNext");
+        prev?.addEventListener("click", () => galleryStep(-1));
+        next?.addEventListener("click", () => galleryStep(1));
+        window.addEventListener("resize", () => {
+          refreshGalleryCardW();
+          renderGalleryArc();
+        });
+        const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+        gallerySetReduceMotion(mq.matches);
+        if (mq.addEventListener) {
+          mq.addEventListener("change", (e) => gallerySetReduceMotion(e.matches));
+        } else if (mq.addListener) {
+          mq.addListener((e) => gallerySetReduceMotion(e.matches));
+        }
+      }
+    }
+
+    // Grid visibility follows the toggle. applyGalleryFilter resets
+    // galleryShowAll first, so switching tabs always hides the grid.
+    if (galleryShowAll && filter === "All") {
+      renderGalleryGrid(filtered);
+    } else {
+      const gridWrap = document.getElementById("galleryGridWrap");
+      if (gridWrap) gridWrap.hidden = true;
+    }
+
+    const toggleWrap = document.getElementById("galleryMoreWrap");
+    if (toggleWrap) {
+      if (filter === "All" && filtered.length > 12) {
+        toggleWrap.innerHTML = `
+          <button type="button" class="btn btn-outline" id="galleryToggleBtn">
+            ${galleryShowAll ? t("showFewerPhotos") : t("viewAllPhotos", filtered.length)}
+          </button>`;
+        document.getElementById("galleryToggleBtn").addEventListener("click", () => {
+          galleryShowAll = !galleryShowAll;
+          renderGallery("All");
+          if (galleryShowAll) {
+            document.getElementById("galleryGridWrap")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      } else {
+        toggleWrap.innerHTML = "";
+      }
+    }
+
+    if (galleryArcState.reduceMotion) {
+      galleryStopLoop();
+    } else {
+      renderGalleryArc();
+      galleryStartLoop();
+    }
+  }
+
+  function renderGalleryGrid(items) {
+    const wrap = document.getElementById("galleryGridWrap");
+    const grid = document.getElementById("galleryGrid");
+    if (!wrap || !grid) return;
+    // Grid shows the full filtered set; lightbox indices map 1:1 onto it,
+    // so the carousel's 12-card preview keeps its own counter scope.
+    visibleGalleryItems = items;
+    grid.innerHTML = items
       .map(
         (item, idx) => `
       <button type="button" class="gallery-item" data-gallery-idx="${idx}" aria-label="View photo: ${item.caption}">
@@ -554,34 +885,9 @@
       </button>`
       )
       .join("");
-
-    // Add or update "Show all photos" button for mobile-friendly pagination
-    let toggleWrap = document.getElementById("galleryMoreWrap");
-    if (!toggleWrap) {
-      toggleWrap = document.createElement("div");
-      toggleWrap.id = "galleryMoreWrap";
-      toggleWrap.style.cssText = "text-align:center;margin-top:1.5rem;";
-      grid.parentNode.appendChild(toggleWrap);
-    }
-
-    if (filter === "All" && filtered.length > 12) {
-      toggleWrap.innerHTML = `
-        <button type="button" class="btn btn-outline" id="galleryToggleBtn">
-          ${galleryShowAll ? t("showFewerPhotos") : t("viewAllPhotos", filtered.length)}
-        </button>`;
-      document.getElementById("galleryToggleBtn").addEventListener("click", () => {
-        galleryShowAll = !galleryShowAll;
-        renderGallery("All");
-      });
-    } else {
-      toggleWrap.innerHTML = "";
-    }
-
+    wrap.hidden = false;
     grid.querySelectorAll("[data-gallery-idx]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        visibleGalleryItems = filtered.slice(0, limit);
-        openLightbox(Number(btn.getAttribute("data-gallery-idx")));
-      });
+      btn.addEventListener("click", () => openLightbox(Number(btn.getAttribute("data-gallery-idx"))));
     });
   }
 

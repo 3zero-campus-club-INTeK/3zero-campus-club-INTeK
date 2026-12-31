@@ -380,7 +380,23 @@
         </div>
 
         <h3 class="chapter-folders-heading gallery-photos-heading" data-i18n="galleryPhotosHeading">All photos</h3>
-        <div class="gallery-grid" id="galleryGrid"></div>
+        <div class="gallery-carousel" id="galleryCarousel">
+          <div class="gallery-stage" id="galleryStage">
+            <div class="gallery-track" id="galleryTrack"></div>
+          </div>
+          <div class="gallery-controls">
+            <button type="button" class="gallery-nav gallery-prev" id="galleryPrev" aria-label="Previous photos">‹</button>
+            <button type="button" class="gallery-nav gallery-next" id="galleryNext" aria-label="Next photos">›</button>
+          </div>
+          <div class="gallery-fade gallery-fade-left" aria-hidden="true"></div>
+          <div class="gallery-fade gallery-fade-right" aria-hidden="true"></div>
+        </div>
+        <p class="gallery-hint" data-i18n="galleryHint">Drag or scroll through the arc · tap a photo to view full screen</p>
+        <div class="gallery-grid-wrap" id="galleryGridWrap" hidden>
+          <h3 class="chapter-folders-heading gallery-grid-heading" data-i18n="galleryPhotosHeading">All photos</h3>
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+        <div class="gallery-more" id="galleryMoreWrap"></div>
       </div>
     </section>
   </main>
