@@ -23,6 +23,17 @@ Official interactive, mobile-first web application for **3ZERO Campus Club INTeK
 
 All text, activities, quiz questions, gallery items, and social links live in `js/data.js`. Update that file directly to add new events, dates, or photos without touching the UI code.
 
+## License Note
+
+The source code of this website (HTML, CSS, and JavaScript) is released under
+the **MIT License** — see [LICENSE](LICENSE).
+
+This license applies **only to the code**. It does **not** grant any rights to
+reuse the club logos, student event photos, or other media assets in
+`assets/`. Those images remain the property of 3ZERO Campus Club INTeK and the
+people depicted in them, and may not be reused without prior written
+permission from the club.
+
 ## Deploying to GitHub Pages
 
 1. Push this repository to GitHub (`main` branch).
