@@ -123,11 +123,12 @@
 
   let currentLang = "en";
   const I18N = DATA.i18n || { en: {}, fr: {} };
-  const t = (key, arg) => {
+  const t = (key, ...args) => {
     const v = (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key];
-    return typeof v === "function" ? v(arg) : (v || key);
+    return typeof v === "function" ? v(...args) : (v || key);
   };
   const pick = (obj, field) => (currentLang === "fr" && obj[field + "Fr"] ? obj[field + "Fr"] : obj[field]);
+  const pickArr = (obj, field) => (currentLang === "fr" && Array.isArray(obj[field + "Fr"]) ? obj[field + "Fr"] : obj[field]);
 
   function setLanguage(lang) {
     if (!I18N[lang]) return;
@@ -142,14 +143,21 @@
       const value = I18N[lang][el.dataset.i18n];
       if (typeof value === "string") el.textContent = value;
     });
+    renderPillars();
+    renderClubInfo();
+    renderPoles();
+    renderPhotoWall();
+    renderStats();
+    renderQuizQuestion();
     if (currentFolderModal) {
       // Re-render the open modal in the new language; keep the folder
       // grid as-is so the modal state is not disturbed.
       openFolderModal(currentFolderModal);
     } else {
       renderGalleryFolders();
-      renderTeam();
     }
+    renderGallery(activeGalleryFilter);
+    renderTeam();
   }
 
   function initLanguageToggle() {
@@ -186,9 +194,28 @@
     );
     reveals.forEach((el) => observer.observe(el));
 
+    // Re-renders (language switch) replace .reveal nodes and wipe the
+    // imperatively added .visible class. Re-scan on DOM mutations and
+    // immediately reveal anything already in view.
+    const rescan = () => {
+      document.querySelectorAll(".reveal:not(.visible)").forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.92) {
+          el.classList.add("visible");
+        } else {
+          observer.observe(el);
+        }
+      });
+    };
+    const revealMutations = new MutationObserver(rescan);
+    revealMutations.observe(document.body, { childList: true, subtree: true });
+
     // Counter animation for stats
     const statsGrid = document.getElementById("statsGrid");
     if (statsGrid) {
+      const runStats = () => {
+        const r = statsGrid.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) animateCounters();
+      };
       const statsObs = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -201,6 +228,8 @@
         { threshold: 0.3 }
       );
       statsObs.observe(statsGrid);
+      // Language re-renders rebuild the stat values — re-animate if visible.
+      new MutationObserver(() => runStats()).observe(statsGrid, { childList: true });
     }
   }
 
@@ -228,6 +257,26 @@
   /* --------------------------------------------------------------------------
      3. Render Stats, Three-Zero Pillars, Club Info & Poles
      -------------------------------------------------------------------------- */
+  // 4 opposing marquee rows; each row's tiles are duplicated once so the
+  // CSS -50% translate loop is seamless. Pure CSS animation, no JS loop.
+  function renderPhotoWall() {
+    const rowsEl = document.getElementById("marqueeRows");
+    if (!rowsEl || !DATA.marqueeRows) return;
+    rowsEl.innerHTML = DATA.marqueeRows
+      .map(
+        (row, r) => `<div class="marquee-row marquee-row--${r + 1}">
+          ${[...row, ...row]
+            .map(
+              (photo) => `<figure class="marquee-card">
+                <img src="${photo.src}" alt="${photo.alt}" width="420" height="263" loading="lazy" decoding="async" />
+              </figure>`
+            )
+            .join("")}
+        </div>`
+      )
+      .join("");
+  }
+
   function renderStats() {
     const grid = document.getElementById("statsGrid");
     if (!grid) return;
@@ -235,9 +284,9 @@
       .map(
         (stat) => `
       <div class="stat-item">
-        <div class="stat-value" data-counter="${stat.value}" data-suffix="${stat.suffix}">0${stat.suffix}</div>
-        <div class="stat-label">${stat.label}</div>
-        <div class="stat-desc">${stat.description}</div>
+        <div class="stat-value" data-counter="${stat.value}" data-suffix="${stat.suffix}">${stat.value}${stat.suffix}</div>
+        <div class="stat-label">${pick(stat, "label")}</div>
+        <div class="stat-desc">${pick(stat, "description")}</div>
       </div>`
       )
       .join("");
@@ -250,20 +299,20 @@
     grid.innerHTML = DATA.threeZeroPillars
       .map(
         (p, idx) => `
-      <article class="pillar-card reveal ${idx === 0 ? "expanded" : ""}" data-accent="${p.accent}">
+      <article class="pillar-card reveal" data-accent="${p.accent}">
         <div class="pillar-top">
           <span class="pillar-num">${p.number}</span>
-          <span class="pillar-tag">${p.shortTag}</span>
+          <span class="pillar-tag">${pick(p, "shortTag")}</span>
         </div>
         <h3 class="pillar-title">${p.title}</h3>
-        <p class="pillar-summary">${p.summary}</p>
+        <p class="pillar-summary">${pick(p, "summary")}</p>
 
         <button
           type="button"
           class="pillar-toggle-btn"
-          aria-expanded="${idx === 0 ? "true" : "false"}"
+          aria-expanded="false"
         >
-          <span>${idx === 0 ? "Hide details" : "Tap to explore"}</span>
+          <span>${t("pillarExplore")}</span>
           <svg class="pillar-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
 
@@ -271,15 +320,15 @@
           <div class="pillar-details-inner">
             <div class="pillar-details-body">
               <img src="${p.image}" alt="${p.title} at INTeK" class="pillar-details-img" loading="lazy" />
-              <p style="margin:0;">${p.explanation}</p>
+              <p style="margin:0;">${pick(p, "explanation")}</p>
               <div>
-                <strong>Key focus examples:</strong>
+                <strong>${t("pillarExamples")}</strong>
                 <ul class="pillar-examples">
-                  ${p.examples.map((ex) => `<li>${ex}</li>`).join("")}
+                  ${pickArr(p, "examples").map((ex) => `<li>${ex}</li>`).join("")}
                 </ul>
               </div>
               <div class="pillar-campus-box">
-                <strong>At INTeK:</strong> ${p.campusAction}
+                <strong>${t("pillarAtIntek")}</strong> ${pick(p, "campusAction")}
               </div>
             </div>
           </div>
@@ -303,10 +352,10 @@
     const vision = document.getElementById("clubVisionText");
     const missionList = document.getElementById("clubMissionList");
 
-    if (intro) intro.textContent = DATA.club.intro;
-    if (vision) vision.textContent = DATA.club.vision;
+    if (intro) intro.textContent = pick(DATA.club, "intro");
+    if (vision) vision.textContent = pick(DATA.club, "vision");
     if (missionList) {
-      missionList.innerHTML = DATA.club.mission.map((m) => `<li>${m}</li>`).join("");
+      missionList.innerHTML = pickArr(DATA.club, "mission").map((m) => `<li>${m}</li>`).join("");
     }
   }
 
@@ -323,10 +372,10 @@
         </div>
         <div class="pole-body">
           <h3>${pole.name}</h3>
-          <div class="pole-subtitle">${pole.subtitle}</div>
-          <p>${pole.description}</p>
+          <div class="pole-subtitle">${pick(pole, "subtitle")}</div>
+          <p>${pick(pole, "description")}</p>
           <div class="pole-chips">
-            ${pole.focusAreas.map((area) => `<span class="pole-chip">${area}</span>`).join("")}
+            ${pickArr(pole, "focusAreas").map((area) => `<span class="pole-chip">${area}</span>`).join("")}
           </div>
         </div>
       </article>`
@@ -354,19 +403,19 @@
     shell.innerHTML = `
       <div class="quiz-progress-wrap">
         <div class="quiz-progress-meta">
-          <span>Question ${quizIndex + 1} of ${quizQuestions.length}</span>
-          <span>Score: ${quizScore}/${quizQuestions.length}</span>
+          <span>${t("quizQuestion", quizIndex + 1, quizQuestions.length)}</span>
+          <span>${t("quizScore", quizScore, quizQuestions.length)}</span>
         </div>
         <div class="quiz-progress-track">
           <div class="quiz-progress-fill" style="width:${pct}%"></div>
         </div>
       </div>
 
-      <span class="quiz-question-cat">${q.category}</span>
-      <h3 class="quiz-question-text">${q.question}</h3>
+      <span class="quiz-question-cat">${pick(q, "category")}</span>
+      <h3 class="quiz-question-text">${pick(q, "question")}</h3>
 
       <div class="quiz-options" role="group" aria-label="Answer choices">
-        ${q.answers
+        ${pickArr(q, "answers")
           .map(
             (ans, i) => `
           <button type="button" class="quiz-option" data-idx="${i}">
@@ -405,11 +454,11 @@
     if (feedbackArea) {
       feedbackArea.innerHTML = `
         <div class="quiz-feedback">
-          <strong>${isCorrect ? "Spot on!" : "Good try!"}</strong> ${q.explanation}
+          <strong>${isCorrect ? t("quizSpotOn") : t("quizGoodTry")}</strong> ${pick(q, "explanation")}
         </div>
         <div class="quiz-next-wrap">
           <button type="button" class="btn btn-primary" id="quizNextBtn">
-            ${isLast ? "See My Result" : "Next Question"} →
+            ${isLast ? t("quizSeeResult") : t("quizNext")} →
           </button>
         </div>
       `;
@@ -441,20 +490,20 @@
           </div>
         </div>
 
-        <div class="result-tier-badge">${tier.badge} ${tier.title}</div>
-        <p class="result-message">${tier.message}</p>
+        <div class="result-tier-badge">${tier.badge} ${pick(tier, "title")}</div>
+        <p class="result-message">${pick(tier, "message")}</p>
 
         <div class="result-follow-box">
-          <h3>Follow 3ZERO Campus Club INTeK</h3>
-          <p>Join our community on social media to follow our campus impact, events, and projects!</p>
+          <h3>${t("quizFollowTitle")}</h3>
+          <p>${t("quizFollowText")}</p>
           <div class="social-icon-group">${createSocialGroupHTML()}</div>
         </div>
 
         <div class="result-actions">
-          <button type="button" class="btn btn-accent" id="quizShareBtn">Share My Score</button>
-          <button type="button" class="btn btn-primary" id="quizRestartBtn">Restart Quiz</button>
-          <a href="#club" class="btn btn-outline">Discover the Club</a>
-          <a href="#gallery" class="btn btn-ghost">Browse the Albums</a>
+          <button type="button" class="btn btn-accent" id="quizShareBtn">${t("quizShare")}</button>
+          <button type="button" class="btn btn-primary" id="quizRestartBtn">${t("quizRestart")}</button>
+          <a href="#club" class="btn btn-outline">${t("quizDiscover")}</a>
+          <a href="#gallery" class="btn btn-ghost">${t("quizAlbums")}</a>
         </div>
       </div>
     `;
@@ -495,30 +544,6 @@
   /* --------------------------------------------------------------------------
      6. Stand Section, Gallery & Lightbox
      -------------------------------------------------------------------------- */
-  function renderStand() {
-    const s = DATA.club.stand;
-    const badge = document.getElementById("standBadge");
-    const title = document.getElementById("standTitle");
-    const sub = document.getElementById("standSubtitle");
-    const list = document.getElementById("standHighlights");
-    const label = document.getElementById("standCtaLabel");
-    const ctaBtn = document.getElementById("standCtaBtn");
-    const standModal = document.getElementById("standModal");
-
-    if (badge) badge.innerHTML = `<span class="pulse-dot" aria-hidden="true"></span> ${s.badge}`;
-    if (title) title.textContent = s.title;
-    if (sub) sub.textContent = s.subtitle;
-    if (list) list.innerHTML = s.highlights.map((h) => `<li>${h}</li>`).join("");
-    if (label) label.textContent = s.ctaText;
-
-    if (ctaBtn && standModal) {
-      ctaBtn.addEventListener("click", () => {
-        standModal.hidden = false;
-        document.body.style.overflow = "hidden";
-      });
-    }
-  }
-
   let currentLightboxIdx = 0;
   let activeGalleryFilter = "All";
   let galleryShowAll = false;
@@ -1178,8 +1203,6 @@
   }
 
   function initModalsAndLightbox() {
-    const standModal = document.getElementById("standModal");
-    const standClose = document.getElementById("standModalClose");
     const lb = document.getElementById("lightbox");
     const lbClose = document.getElementById("lightboxClose");
     const lbPrev = document.getElementById("lightboxPrev");
@@ -1189,12 +1212,10 @@
     const folderModalClose = document.getElementById("folderModalClose");
 
     function closeAll() {
-      if (standModal) standModal.hidden = true;
       if (lb) lb.hidden = true;
       closeFolderModal();
     }
 
-    if (standClose) standClose.addEventListener("click", closeAll);
     if (lbClose) lbClose.addEventListener("click", closeAll);
     if (folderModalClose) folderModalClose.addEventListener("click", closeFolderModal);
     if (folderModal) {
@@ -1202,19 +1223,6 @@
         if (e.target === folderModal) closeFolderModal();
       });
     }
-
-    [standModal].forEach((m) => {
-      if (m) {
-        m.addEventListener("click", (e) => {
-          if (e.target === m) closeAll();
-        });
-      }
-    });
-
-    ["standModalQuizBtn", "standModalFollowBtn"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener("click", closeAll);
-    });
 
     if (lbPrev) {
       lbPrev.addEventListener("click", () => {
@@ -1252,13 +1260,13 @@
     mountSocials();
     initNavigation();
     initLanguageToggle();
+    renderPhotoWall();
     renderStats();
     renderPillars();
     renderClubInfo();
     renderCollaborations();
     renderPoles();
     renderQuizQuestion();
-    renderStand();
     renderGallery("All");
     initGalleryFilters();
     renderGalleryFolders();

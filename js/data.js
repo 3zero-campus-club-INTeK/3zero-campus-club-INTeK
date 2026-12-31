@@ -21,8 +21,12 @@ window.THREE_ZERO_DATA = {
       global: "assets/logo/3zero-global-logo.png"
     },
     bureauImage: "assets/team/executive-board.png",
+    introFr:
+      "3ZERO Campus Club INTeK est un chapitre universitaire porté par les étudiants du mouvement mondial 3ZERO, qui mobilise les étudiants d'INTeK autour de Zero Exclusion, Zero Carbon et Zero Poverty.",
     intro:
       "3ZERO Campus Club INTeK is a student-led university chapter of the global 3ZERO movement, mobilizing students at INTeK around Zero Exclusion, Zero Carbon, and Zero Poverty.",
+    visionFr:
+      "Inspirer et mobiliser une génération de jeunes changemakers pour bâtir un monde 3ZERO — Zero Exclusion, Zero Carbon, Zero Poverty — à commencer par notre campus universitaire.",
     vision:
       "Inspire and mobilize a generation of young changemakers to build a 3ZERO world—Zero Exclusion, Zero Carbon, and Zero Poverty—starting right from our university campus.",
     mission: [
@@ -30,18 +34,11 @@ window.THREE_ZERO_DATA = {
       "Transform the INTeK campus into a living lab for ecological transition, inclusion, and solidarity.",
       "Turn collective student ideas into concrete local projects aligned with Zero Exclusion, Zero Carbon, and Zero Poverty."
     ],
-    stand: {
-      title: "Meet us at the 3ZERO Stand",
-      badge: "Live at the University Football Tournament",
-      subtitle:
-        "You scanned our QR code—welcome! Stop by the 3ZERO Campus Club INTeK stand right here at the tournament to chat with our team, test your knowledge live, and see how students turn sustainability into action.",
-      highlights: [
-        "Meet the student team behind 3ZERO Campus Club INTeK",
-        "Take the 60-second 3ZERO Quiz & discover your Changemaker level",
-        "Learn how to join one of our 3 active club poles"
-      ],
-      ctaText: "Come meet us at our stand"
-    }
+    missionFr: [
+      "Donner aux étudiants les moyens de devenir les leaders responsables et entrepreneurs sociaux de demain.",
+      "Transformer le campus d'INTeK en laboratoire vivant de transition écologique, d'inclusion et de solidarité.",
+      "Transformer les idées collectives étudiantes en projets locaux concrets, alignés sur Zero Exclusion, Zero Carbon et Zero Poverty."
+    ],
   },
 
   // Only verified official social accounts
@@ -78,25 +75,33 @@ window.THREE_ZERO_DATA = {
       value: 39,
       suffix: "",
       label: "Club Members",
-      description: "Active members including the Executive Board"
+      description: "Active members including the Executive Board",
+      labelFr: "Membres du club",
+      descriptionFr: "Membres actifs, dont le Bureau Exécutif"
     },
     {
       value: 3,
       suffix: "",
       label: "Active Club Poles",
-      description: "Campus Durable, Projet, Events & YWC"
+      description: "Campus Durable, Projet, Events & YWC",
+      labelFr: "Pôles du club actifs",
+      descriptionFr: "Campus Durable, Projet, Events & YWC"
     },
     {
       value: 9,
       suffix: "",
       label: "Club Initiatives",
-      description: "Events, trainings, & awareness actions"
+      description: "Events, trainings, & awareness actions",
+      labelFr: "Initiatives du club",
+      descriptionFr: "Événements, formations et actions de sensibilisation"
     },
     {
       value: 100,
       suffix: "%",
       label: "Student-Driven",
-      description: "Led by INTeK engineering students"
+      description: "Led by INTeK engineering students",
+      labelFr: "Porté par les étudiants",
+      descriptionFr: "Mené par les étudiants ingénieurs d'INTeK"
     }
   ],
 
@@ -119,6 +124,15 @@ window.THREE_ZERO_DATA = {
       campusAction:
         "At INTeK, our integration days, team building, and awareness campaigns (Octobre Rose, HPV & Breast Cancer awareness) ensure every student feels included and informed.",
       accent: "teal",
+      shortTagFr: "Personne n'est laissé de côté",
+      summaryFr: "Veiller à ce que chacun puisse participer pleinement à la vie sociale, économique et civique — indépendamment de son origine, de son genre ou de son statut.",
+      explanationFr: "Les crises multiples excluent des milliards de personnes des processus de décision et des opportunités. Zero Exclusion, c'est construire des communautés inclusives où chaque voix est entendue et où l'égalité des chances est une réalité.",
+      examplesFr: [
+        "Accès égal à l'éducation, aux postes de leadership et aux espaces civiques",
+        "Des communautés étudiantes inclusives qui accueillent tous les parcours d'études",
+        "Des campagnes de sensibilisation santé et communautaires pour tout le campus"
+      ],
+      campusActionFr: "À INTeK, nos journées d'intégration, nos team buildings et nos campagnes de sensibilisation (Octobre Rose, HPV & cancer du sein) veillent à ce que chaque étudiant se sente inclus et informé.",
       image: "assets/events/integration-day/integration-1.png"
     },
     {
@@ -138,6 +152,15 @@ window.THREE_ZERO_DATA = {
       campusAction:
         "At INTeK, we installed classroom waste bins, ran campus cleanliness campaigns, and represented INTeK at ECOFEST.",
       accent: "emerald",
+      shortTagFr: "Protéger notre planète commune",
+      summaryFr: "Protéger la biodiversité et les limites planétaires en réduisant les émissions, les déchets et en adoptant des habitudes quotidiennes durables.",
+      explanationFr: "Le changement climatique et la pression sur les ressources poussent les écosystèmes vers des points de bascule irréversibles. Zero Carbon mobilise l'action locale et mondiale pour accélérer la transition écologique.",
+      examplesFr: [
+        "Tri, recyclage et espaces d'apprentissage propres sur le campus",
+        "Efficacité énergétique et mobilité quotidienne responsable",
+        "Campagnes étudiantes de sensibilisation environnementale"
+      ],
+      campusActionFr: "À INTeK, nous avons installé des bacs de tri dans les salles de classe, mené des campagnes de propreté du campus et représenté INTeK à l'ECOFEST.",
       image: "assets/activities/eco-bins/eco-bins-1.png"
     },
     {
@@ -157,6 +180,15 @@ window.THREE_ZERO_DATA = {
       campusAction:
         "At INTeK, our AI Agents workshop, LinkedIn training, and Pôle Projet empower students to turn ideas into concrete impact.",
       accent: "lime",
+      shortTagFr: "Dignité et opportunités pour tous",
+      summaryFr: "Éradiquer la pauvreté et les inégalités en donnant du pouvoir aux personnes grâce à des moyens de subsistance résilients, à l'éducation et à l'entrepreneuriat social.",
+      explanationFr: "La pauvreté limite le potentiel humain et la dignité. Zero Poverty mise sur l'entrepreneuriat à impact, les compétences numériques et douces, et la résilience communautaire pour que chacun puisse s'épanouir.",
+      examplesFr: [
+        "Formation à l'entrepreneuriat social et à impact pour les jeunes",
+        "Ateliers de compétences numériques et IA pour l'innovation étudiante",
+        "Communautés résilientes et accompagnement communautaire"
+      ],
+      campusActionFr: "À INTeK, nos ateliers IA, nos formations LinkedIn et nos projets d'entrepreneuriat social ouvrent des opportunités concrètes à tous les étudiants.",
       image: "assets/activities/workshops/ai-agents-poster.png"
     }
   ],
@@ -175,6 +207,14 @@ window.THREE_ZERO_DATA = {
         "Ecological transportation",
         "Green spaces enhancement"
       ],
+            subtitleFr: "Rendre notre campus plus vert chaque jour",
+      descriptionFr: "Dédié à rendre le campus d'INTeK plus écologique et durable grâce à des actions concrètes et visibles portées par les étudiants.",
+      focusAreasFr: [
+        "Gestion et tri des déchets",
+        "Optimisation de l'efficacité énergétique",
+        "Transport écologique",
+        "Amélioration des espaces verts"
+      ],
       image: "assets/activities/eco-bins/eco-bins-2.png"
     },
     {
@@ -189,6 +229,14 @@ window.THREE_ZERO_DATA = {
         "Awareness initiatives",
         "3ZERO-oriented impact solutions"
       ],
+            subtitleFr: "Des idées à l'impact réel",
+      descriptionFr: "Initie, gère et met en œuvre des projets concrets et des ateliers de développement de compétences qui font avancer les objectifs 3ZERO.",
+      focusAreasFr: [
+        "Ateliers de compétences numériques et IA",
+        "Entrepreneuriat social et à impact",
+        "Compétences douces et employabilité",
+        "Projets communautaires"
+      ],
       image: "assets/activities/cleanliness-campaign/cleanliness-1.png"
     },
     {
@@ -202,6 +250,14 @@ window.THREE_ZERO_DATA = {
         "Student debates",
         "Thematic & health awareness days",
         "Team building & integration"
+      ],
+            subtitleFr: "Créer des moments, fédérer les esprits",
+      descriptionFr: "Organise des événements, conférences, débats et journées thématiques qui mobilisent les étudiants autour de la vision 3ZERO.",
+      focusAreasFr: [
+        "Conférences et débats",
+        "Journées thématiques",
+        "Compétitions et tournois",
+        "Campagnes de sensibilisation"
       ],
       image: "assets/events/ecofest/ecofest-1.png"
     }
@@ -301,12 +357,12 @@ window.THREE_ZERO_DATA = {
       category: "Projects",
       featured: true,
       shortDescription:
-        "Hands-on student training led by Blaidi Mohamed Aziz (Leader Pôle Projet, GBM2) introducing AI agents: Understand · Explore · Apply.",
+        "Hands-on student training led by Blaidi Mohamed Aziz (Leader Pôle Projet) introducing AI agents: Understand · Explore · Apply.",
       fullDescription:
-        "Hosted in Salle 11 at INTeK from 09:00 to 12:00 and led by Blaidi Mohamed Aziz (Project Officer / Leader Pôle Projet, GBM2), this workshop introduced students to AI agents through practical exploration and real-world applications.",
+        "Hosted in Salle 11 at INTeK from 09:00 to 12:00 and led by Blaidi Mohamed Aziz (Project Officer / Leader Pôle Projet), this workshop introduced students to AI agents through practical exploration and real-world applications.",
 
       fullDescriptionFr:
-        "Animé en salle 11 à INTeK de 09h00 à 12h00 par Blaidi Mohamed Aziz (Leader Pôle Projet, GBM2), cet atelier a présenté les agents IA par l'exploration pratique et des applications concrètes : Comprendre · Explorer · Appliquer.",      location: "Salle 11 · INTeK Campus",
+        "Animé en salle 11 à INTeK de 09h00 à 12h00 par Blaidi Mohamed Aziz (Leader Pôle Projet), cet atelier a présenté les agents IA par l'exploration pratique et des applications concrètes : Comprendre · Explorer · Appliquer.",      location: "Salle 11 · INTeK Campus",
       image: "assets/activities/workshops/ai-agents-poster.png",
       gallery: [
         "assets/activities/workshops/ai-agents-poster.png",
@@ -509,6 +565,35 @@ window.THREE_ZERO_DATA = {
     { id: "executive-board", category: "club", tab: "Executive Board", tabFr: "Bureau Exécutif", name: "Executive Board — 3ZERO Campus Club INTeK", nameFr: "Bureau Exécutif — 3ZERO Campus Club INTeK", date: "", photos: ["assets/team/executive-board.png"] }
   ],
 
+  // Animated photo marquee: 4 opposing rows of 420px WebP tiles.
+  // Each row is duplicated once in the DOM so the -50% loop is seamless.
+  marqueeRows: [
+    [
+      { src: "assets/marquee/row1-1.webp", alt: "16 Days of Activism — mixed football tournament" },
+      { src: "assets/marquee/row1-2.webp", alt: "Convergences Tunisie Forum" },
+      { src: "assets/marquee/row1-3.webp", alt: "ESMA3HA film screening" },
+      { src: "assets/marquee/row1-4.webp", alt: "Kick-Off 2026-2027 at City of Sciences" }
+    ],
+    [
+      { src: "assets/marquee/row2-1.webp", alt: "Team Building — club stand" },
+      { src: "assets/marquee/row2-2.webp", alt: "Integration Day group photo" },
+      { src: "assets/marquee/row2-3.webp", alt: "ECOFEST at FSEG Nabeul" },
+      { src: "assets/marquee/row2-4.webp", alt: "Octobre Rose awareness" }
+    ],
+    [
+      { src: "assets/marquee/row3-1.webp", alt: "Students cheering at the football tournament" },
+      { src: "assets/marquee/row3-2.webp", alt: "Panel discussion at Convergences Tunisie" },
+      { src: "assets/marquee/row3-3.webp", alt: "ESMA3HA recognition ceremony" },
+      { src: "assets/marquee/row3-4.webp", alt: "Kick-Off moments" }
+    ],
+    [
+      { src: "assets/marquee/row4-1.webp", alt: "Classroom waste bins — Campus Durable" },
+      { src: "assets/marquee/row4-2.webp", alt: "Campus cleanliness campaign" },
+      { src: "assets/marquee/row4-3.webp", alt: "Introduction to AI Agents workshop" },
+      { src: "assets/marquee/row4-4.webp", alt: "Integration Day — team photo" }
+    ]
+  ],
+
   // Holographic team cards (#team). Only verified members are listed.
   // The Executive Board group photo is the fallback portrait until
   // individual portraits exist in assets/team/.
@@ -520,11 +605,10 @@ window.THREE_ZERO_DATA = {
   teamMembers: [
     {
       name: "Blaidi Mohamed Aziz",
-      title: "Leader Pôle Projet · GBM2",
-      titleFr: "Chef du Pôle Projet · GBM2",
+      title: "Leader Pôle Projet",
+      titleFr: "Chef du Pôle Projet",
       pole: "Pôle Projet",
       poleFr: "Pôle Projet",
-      badge: "GBM2",
       photo: "assets/team/executive-board.png",
       email: "",
       linkedin: "",
@@ -562,7 +646,16 @@ window.THREE_ZERO_DATA = {
       correctIndex: 1,
       explanation:
         "3ZERO stands for Zero Exclusion, Zero Carbon, and Zero Poverty—building a fair, inclusive, and sustainable world.",
-      active: true
+      active: true,
+      categoryFr: "Global 3ZERO",
+      questionFr: "Quels sont les trois piliers fondamentaux d'un monde 3ZERO ?",
+      answersFr: [
+        "Zéro Déchet, Zéro Bruit, Zéro Plastique",
+        "Zéro Exclusion, Zéro Carbone, Zéro Pauvreté",
+        "Zéro Voiture, Zéro Papier, Zéro Énergie",
+        "Zéro Frontières, Zéro Taxes, Zéro Limites"
+      ],
+      explanationFr: "3ZERO signifie Zéro Exclusion, Zéro Carbone et Zéro Pauvreté — construire un monde juste, inclusif et durable."
     },
     {
       id: 2,
@@ -577,7 +670,16 @@ window.THREE_ZERO_DATA = {
       correctIndex: 1,
       explanation:
         "Zero Exclusion promotes equality of opportunity, solidarity, and inclusion for every individual.",
-      active: true
+      active: true,
+      categoryFr: "Piliers 3ZERO",
+      questionFr: "Quel pilier 3ZERO vise à ce que personne ne soit laissé de côté dans la vie sociale, économique et civique ?",
+      answersFr: [
+        "Zéro Carbone",
+        "Zéro Exclusion",
+        "Zéro Pauvreté",
+        "Zéro Émissions"
+      ],
+      explanationFr: "Zéro Exclusion promeut l'égalité des chances, la solidarité et l'inclusion pour chaque individu."
     },
     {
       id: 3,
@@ -592,7 +694,16 @@ window.THREE_ZERO_DATA = {
       correctIndex: 1,
       explanation:
         "The club operates through three complementary poles: Pôle Campus Durable, Pôle Projet, and Pôle Events & YWC.",
-      active: true
+      active: true,
+      categoryFr: "Identité du club",
+      questionFr: "Combien de pôles spécialisés structurent le 3ZERO Campus Club INTeK ?",
+      answersFr: [
+        "2 pôles",
+        "3 pôles (Campus Durable, Projet, Events & YWC)",
+        "5 pôles",
+        "1 seul comité"
+      ],
+      explanationFr: "Le club fonctionne à travers trois pôles complémentaires : Pôle Campus Durable, Pôle Projet et Pôle Events & YWC."
     },
     {
       id: 4,
@@ -607,7 +718,16 @@ window.THREE_ZERO_DATA = {
       correctIndex: 2,
       explanation:
         "Pôle Campus Durable leads ecological campus initiatives including waste management, energy efficiency, and green spaces.",
-      active: true
+      active: true,
+      categoryFr: "Pôles du club",
+      questionFr: "Quel pôle est responsable de la gestion des déchets, de l'efficacité énergétique et des espaces verts à INTeK ?",
+      answersFr: [
+        "Pôle Events & YWC",
+        "Pôle Projet",
+        "Pôle Campus Durable",
+        "Pôle Communication"
+      ],
+      explanationFr: "Le Pôle Campus Durable pilote les initiatives écologiques du campus, notamment la gestion des déchets, l'efficacité énergétique et les espaces verts."
     },
     {
       id: 5,
@@ -622,7 +742,16 @@ window.THREE_ZERO_DATA = {
       correctIndex: 0,
       explanation:
         "On February 12, 2026, the club installed waste bins in classrooms to encourage daily eco-responsible habits.",
-      active: true
+      active: true,
+      categoryFr: "Activités du club",
+      questionFr: "Quelle action pratique le 3ZERO Campus Club INTeK a-t-il lancée le 12 février 2026 ?",
+      answersFr: [
+        "Installation de bacs de tri dans les salles de classe d'INTeK",
+        "Construction d'une voiture solaire",
+        "Organisation d'un festival de cinéma national",
+        "Ouverture d'un café du campus"
+      ],
+      explanationFr: "Le 12 février 2026, le club a installé des bacs de tri dans les salles de classe pour encourager des habitudes quotidiennes écoresponsables."
     },
     {
       id: 6,
@@ -637,7 +766,16 @@ window.THREE_ZERO_DATA = {
       correctIndex: 1,
       explanation:
         "3ZERO Campus Club INTeK participated in ECOFEST at FSEG Nabeul to exchange with fellow youth clubs on sustainability.",
-      active: true
+      active: true,
+      categoryFr: "Activités du club",
+      questionFr: "Quel grand événement de durabilité le club a-t-il fréquenté à FSEG Nabeul le 4 avril 2026 ?",
+      answersFr: [
+        "TechCrunch Campus",
+        "ECOFEST",
+        "GreenHack Tunis",
+        "Sommet mondial de l'eau"
+      ],
+      explanationFr: "Le 3ZERO Campus Club INTeK a participé à l'ECOFEST organisé à FSEG Nabeul pour échanger avec d'autres clubs étudiants sur la durabilité."
     },
     {
       id: 7,
@@ -652,7 +790,16 @@ window.THREE_ZERO_DATA = {
       correctIndex: 1,
       explanation:
         "YWC stands for Youth We Can—mobilizing students through conferences, workshops, debates, and thematic days.",
-      active: true
+      active: true,
+      categoryFr: "Global & Local",
+      questionFr: "Que signifie le « YWC » dans Pôle Events & YWC ?",
+      answersFr: [
+        "Young World Creators",
+        "Youth We Can",
+        "Your Weekly Campus",
+        "Youth Work Collective"
+      ],
+      explanationFr: "YWC signifie Youth We Can — mobiliser les étudiants à travers conférences, ateliers, débats et journées thématiques."
     }
   ],
 
@@ -663,7 +810,10 @@ window.THREE_ZERO_DATA = {
       title: "3ZERO Beginner",
       badge: "🌱",
       message:
-        "You just took your first step into the 3ZERO universe! Explore our 3 pillars and campus activities—we'd love to tell you more at our stand."
+        "You just took your first step into the 3ZERO universe! Explore our 3 pillars and campus activities.",
+      titleFr: "Débutant 3ZERO",
+      messageFr:
+        "Vous venez de faire votre premier pas dans l'univers 3ZERO ! Explorez nos 3 piliers et nos activités campus."
     },
     {
       min: 40,
@@ -671,7 +821,10 @@ window.THREE_ZERO_DATA = {
       title: "3ZERO Explorer",
       badge: "🧭",
       message:
-        "Nice start! You already know the essentials of 3ZERO. Follow our club journey and see how INTeK students turn ideas into impact."
+        "Nice start! You already know the essentials of 3ZERO. Follow our club journey and see how INTeK students turn ideas into impact.",
+      titleFr: "Explorateur 3ZERO",
+      messageFr:
+        "Bonne première ! Vous connaissez déjà les essentiels de 3ZERO. Suivez le parcours de notre club et voyez comment les étudiants d'INTeK transforment les idées en impact."
     },
     {
       min: 70,
@@ -679,7 +832,10 @@ window.THREE_ZERO_DATA = {
       title: "3ZERO Supporter",
       badge: "⚡",
       message:
-        "Impressive! You clearly care about sustainability and inclusion. Come meet us at the stand and join our growing community!"
+        "Impressive! You clearly care about sustainability and inclusion. Join our growing community!",
+      titleFr: "Soutien 3ZERO",
+      messageFr:
+        "Impressionnant ! Vous vous souciez clairement de la durabilité et de l'inclusion. Rejoignez notre communauté grandissante !"
     },
     {
       min: 90,
@@ -687,7 +843,10 @@ window.THREE_ZERO_DATA = {
       title: "3ZERO Changemaker",
       badge: "🏆",
       message:
-        "Outstanding score! You're a true 3ZERO Changemaker. Follow 3ZERO Campus Club INTeK and help us build a Zero Exclusion, Zero Carbon, Zero Poverty campus!"
+        "Outstanding score! You're a true 3ZERO Changemaker. Follow 3ZERO Campus Club INTeK and help us build a Zero Exclusion, Zero Carbon, Zero Poverty campus!",
+      titleFr: "Acteur du changement 3ZERO",
+      messageFr:
+        "Score exceptionnel ! Vous êtes un véritable Acteur du changement 3ZERO. Suivez le 3ZERO Campus Club INTeK et aidez-nous à bâtir un campus Zéro Exclusion, Zéro Carbone, Zéro Pauvreté !"
     }
   ],
   // EN/FR dictionary for data-i18n elements (nav toggle + new sections).
@@ -709,7 +868,43 @@ window.THREE_ZERO_DATA = {
       folderComingSoonText: "Photos for this album are coming soon — check back shortly.",
       statDate: "Date", statLocation: "Location", statCategory: "Category", statPhotos: "Photos",
       showAllAlbums: (n) => `Show all ${n} albums`, showFewerAlbums: "Show fewer albums",
-      showFewerPhotos: "Show fewer photos"
+      showFewerPhotos: "Show fewer photos",
+      threeZeroKicker: "Global 3ZERO Initiative", threeZeroTitle: "What is a 3ZERO World?",
+      threeZeroSubtitle: "Facing climate, social, and economic crises together, the global 3ZERO movement unites citizens and youth around three bold objectives.",
+      threeZeroHint: "Tap any pillar below to explore it.",
+      clubEyebrow: "Who We Are", clubTitle: "3ZERO Campus Club INTeK",
+      clubCaption: "Executive Board · INTeK", clubCaptionText: "39 active members including the Executive Board",
+      polesEyebrow: "How We Organize Action", polesTitle: "Our Three Club Poles",
+      polesSubtitle: "Three specialized poles turn 3ZERO values into concrete campus action — from greener spaces to impact projects and youth mobilization.",
+      quizEyebrow: "Interactive Challenge · 60 Seconds", quizTitle: "How Much Do You Know About 3ZERO?",
+      quizSubtitle: "Test your knowledge of the global 3ZERO vision and INTeK's actions in just 60 seconds.",
+      galleryEyebrow: "Authentic Moments", galleryTitle: "Club Gallery",
+      gallerySubtitle: "Real photos from our campus initiatives, workshops, and events. Tap any photo to view full screen.",
+      footerTagline: "Student initiative affiliated with the global 3ZERO vision.",
+      footerDesc: "is a student-led university club at INTeK advancing the global 3ZERO vision: Zero Exclusion, Zero Carbon, Zero Poverty.",
+      footerJoin: "Join our community",
+      footerExplore: "Explore",
+      footerHome: "Home", footerAbout: "About 3ZERO", footerClub: "Our Club",
+      footerPoles: "Club Poles", footerActivities: "Club Activities", footerQuiz: "3ZERO Quiz",
+      footerGallery: "Gallery",
+      footerOfficial: "Official Links & Contact",
+      footerGlobal: "Global 3ZERO Website (3zero.org)",
+      footerIntek: "Official INTeK Club Page",
+      quizIntro: "No account needed! Answer 7 quick questions to unlock your 3ZERO Changemaker profile.",
+      heroPillars: "Zero Exclusion · Zero Carbon · Zero Poverty",
+      heroLead: "Student-driven action at INTeK for a fairer, greener, and more inclusive campus. Explore what 3ZERO means, test yourself in our 60-second quiz, and see our real impact in action.",
+      heroBadge: "Live at INTeK · Student Chapter",
+      photoWallKicker: "WHAT WE DO",
+      photoWallTitle: "Building a 3ZERO world, together",
+      photoWallText: "Zero Exclusion, Zero Carbon, and Zero Poverty — driven by student action, innovation, and solidarity at INTeK.",
+      quizQuestion: (n, total) => `Question ${n} of ${total}`, quizScore: (s, total) => `Score: ${s}/${total}`,
+      quizSpotOn: "Spot on!", quizGoodTry: "Good try!", quizNext: "Next Question", quizSeeResult: "See My Result",
+      quizShare: "Share My Score", quizCopied: "Score Copied!", quizRestart: "Restart Quiz",
+      quizDiscover: "Discover the Club", quizAlbums: "Browse the Albums",
+      quizFollowTitle: "Follow 3ZERO Campus Club INTeK",
+      quizFollowText: "Join our community on social media to follow our campus impact, events, and projects!",
+      pillarExplore: "Tap to explore", pillarHide: "Hide details",
+      pillarExamples: "Key focus examples:", pillarAtIntek: "At INTeK:"
     },
     fr: {
       teamEyebrow: "Rencontrez l'équipe",
@@ -728,7 +923,43 @@ window.THREE_ZERO_DATA = {
       folderComingSoonText: "Les photos de cet album arrivent bientôt — revenez vite.",
       statDate: "Date", statLocation: "Lieu", statCategory: "Catégorie", statPhotos: "Photos",
       showAllAlbums: (n) => `Afficher les ${n} albums`, showFewerAlbums: "Afficher moins d'albums",
-      showFewerPhotos: "Afficher moins de photos"
+      showFewerPhotos: "Afficher moins de photos",
+      threeZeroKicker: "Initiative mondiale 3ZERO", threeZeroTitle: "Qu'est-ce qu'un monde 3ZERO ?",
+      threeZeroSubtitle: "Face aux crises climatique, sociale et économique, le mouvement mondial 3ZERO rassemble citoyens et jeunes autour de trois objectifs audacieux.",
+      threeZeroHint: "Touchez un pilier ci-dessous pour l'explorer.",
+      clubEyebrow: "Qui sommes-nous", clubTitle: "3ZERO Campus Club INTeK",
+      clubCaption: "Bureau Exécutif · INTeK", clubCaptionText: "39 membres actifs, dont le Bureau Exécutif",
+      polesEyebrow: "Comment nous organisons l'action", polesTitle: "Nos trois pôles",
+      polesSubtitle: "Trois pôles spécialisés transforment les valeurs 3ZERO en actions concrètes sur le campus — des espaces plus verts aux projets à impact et à la mobilisation des jeunes.",
+      quizEyebrow: "Défi interactif · 60 secondes", quizTitle: "Que savez-vous de 3ZERO ?",
+      quizSubtitle: "Testez vos connaissances sur la vision mondiale 3ZERO et les actions d'INTeK en seulement 60 secondes.",
+      galleryEyebrow: "Moments authentiques", galleryTitle: "Galerie du club",
+      gallerySubtitle: "De vraies photos de nos initiatives, ateliers et événements sur le campus. Touchez une photo pour la voir en plein écran.",
+      footerTagline: "Initiative étudiante affiliée à la vision mondiale 3ZERO.",
+      footerDesc: "est un club universitaire porté par les étudiants à INTeK, qui fait avancer la vision mondiale 3ZERO : Zéro Exclusion, Zéro Carbone, Zéro Pauvreté.",
+      footerJoin: "Rejoignez notre communauté",
+      footerExplore: "Explorer",
+      footerHome: "Accueil", footerAbout: "À propos de 3ZERO", footerClub: "Notre Club",
+      footerPoles: "Pôles du club", footerActivities: "Activités du club", footerQuiz: "Quiz 3ZERO",
+      footerGallery: "Galerie",
+      footerOfficial: "Liens officiels & Contact",
+      footerGlobal: "Site mondial 3ZERO (3zero.org)",
+      footerIntek: "Page officielle du club INTeK",
+      quizIntro: "Aucun compte nécessaire ! Répondez à 7 questions rapides pour débloquer votre profil 3ZERO Changemaker.",
+      heroPillars: "Zéro Exclusion · Zéro Carbone · Zéro Pauvreté",
+      heroLead: "Une action portée par les étudiants à INTeK pour un campus plus juste, plus vert et plus inclusif. Découvrez ce que signifie 3ZERO, testez vos connaissances avec notre quiz de 60 secondes et voyez l'impact réel de nos actions.",
+      heroBadge: "En direct à INTeK · Chapitre étudiant",
+      photoWallKicker: "CE QUE NOUS FAISONS",
+      photoWallTitle: "Bâtir un monde 3ZERO, ensemble",
+      photoWallText: "Zéro Exclusion, Zéro Carbone et Zéro Pauvreté — portés par l'action étudiante, l'innovation et la solidarité à l'INTeK.",
+      quizQuestion: (n, total) => `Question ${n} sur ${total}`, quizScore: (s, total) => `Score : ${s}/${total}`,
+      quizSpotOn: "Bravo !", quizGoodTry: "Bonne tentative !", quizNext: "Question suivante", quizSeeResult: "Voir mon résultat",
+      quizShare: "Partager mon score", quizCopied: "Score copié !", quizRestart: "Recommencer le quiz",
+      quizDiscover: "Découvrir le club", quizAlbums: "Parcourir les albums",
+      quizFollowTitle: "Suivez le 3ZERO Campus Club INTeK",
+      quizFollowText: "Rejoignez notre communauté sur les réseaux sociaux pour suivre l'impact de notre campus, nos événements et nos projets !",
+      pillarExplore: "Touchez pour explorer", pillarHide: "Masquer les détails",
+      pillarExamples: "Exemples concrets :", pillarAtIntek: "À INTeK :"
     }
   }
 };
