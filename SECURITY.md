@@ -32,4 +32,7 @@ promptly.
 ## Scope
 
 This is a static website (HTML, CSS, and JavaScript served from GitHub Pages).
-There is no backend, user accounts, or stored personal data on this site.
+There is no backend, user accounts, or stored personal data on this site. The
+page ships a restrictive Content-Security-Policy (no inline scripts or event
+handlers), a `strict-origin` referrer policy, and a Permissions-Policy that
+denies camera, microphone, and geolocation.
